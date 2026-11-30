@@ -1,0 +1,13 @@
+---
+import Aems from "../../layouts/Aems.astro";
+import content from "../../content/aems/participate.html?raw";
+---
+
+<Aems
+  title="Help build AEMS"
+  description="Students are invited to help develop models, software, testing, and learning experiences through supervised projects."
+  panel="participate"
+  current="/aems/participate/"
+>
+  <Fragment set:html={content} />
+</Aems>

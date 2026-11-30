@@ -1,0 +1,497 @@
+.mechatronics-content * {
+  box-sizing: border-box;
+}
+.mechatronics-content body {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.mechatronics-content a {
+  color: var(--blue);
+  text-underline-offset: 0.2em;
+}
+.mechatronics-content a:focus-visible,
+.mechatronics-content button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+.mechatronics-content button {
+  font: inherit;
+  cursor: pointer;
+}
+.mechatronics-content [hidden] {
+  display: none !important;
+}
+.mechatronics-content .skip {
+  position: absolute;
+  left: 16px;
+  top: -120px;
+  padding: 8px 12px;
+  background: white;
+  z-index: 10;
+}
+.mechatronics-content .skip:focus {
+  top: 8px;
+}
+.mechatronics-content .affiliation {
+  background: var(--ink);
+  color: #e7ebef;
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 9px max(28px, calc((100vw - 1320px) / 2));
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.mechatronics-content .site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 20px max(28px, calc((100vw - 1320px) / 2));
+  border-bottom: 1px solid var(--line);
+}
+.mechatronics-content .brand {
+  display: block;
+  flex: none;
+  width: 116px;
+}
+.mechatronics-content .brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mechatronics-content .site-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+.mechatronics-content .site-nav a {
+  padding: 8px 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.mechatronics-content .site-nav a:hover {
+  text-decoration: underline;
+}
+.mechatronics-content .site-nav a[aria-current] {
+  border-bottom-color: var(--accent);
+}
+.mechatronics-content .site-nav .join {
+  padding: 10px 16px;
+  border: 1px solid #aebdc7;
+  margin-left: 6px;
+}
+.mechatronics-content .menu {
+  display: none;
+  background: none;
+  border: 0;
+  padding: 10px;
+  color: var(--ink);
+}
+.mechatronics-content {
+  max-width: 1400px;
+  margin: auto;
+  padding: 30px 40px 58px;
+}
+.mechatronics-content .breadcrumbs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+}
+.mechatronics-content .breadcrumbs a {
+  text-decoration: none;
+}
+.mechatronics-content .breadcrumbs span:last-child {
+  font-weight: 600;
+}
+.mechatronics-content .hero {
+  padding: 0 0 25px;
+}
+.mechatronics-content .eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 700;
+  margin: 0 0 12px;
+}
+.mechatronics-content .hero h1 {
+  font-size: clamp(34px, 3.65vw, 53px);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  margin: 0 0 18px;
+  max-width: none;
+}
+.mechatronics-content .lead {
+  font-size: 21px;
+  color: #3d5c70;
+  max-width: 920px;
+  margin: 0 0 17px;
+  line-height: 1.5;
+}
+.mechatronics-content .intro {
+  max-width: 950px;
+  color: var(--muted);
+  margin: 0;
+  font-size: 17px;
+}
+.mechatronics-content .draft-note {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 3px 9px;
+  border: 1px solid #d8cdb9;
+  border-radius: 4px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  color: #725e3b;
+  text-transform: none;
+  vertical-align: middle;
+  background: #faf6ed;
+}
+.mechatronics-content .collection-bar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 14px 0 20px;
+}
+.mechatronics-content .collection-bar h2 {
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.mechatronics-content .result-count {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+  white-space: nowrap;
+}
+.mechatronics-content .filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 27px;
+}
+.mechatronics-content .filters button {
+  font-size: 14px;
+  line-height: 1.4;
+  border: 1px solid #bdcbd4;
+  border-radius: 6px;
+  background: #fff;
+  color: #355970;
+  padding: 9px 13px;
+}
+.mechatronics-content .filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.mechatronics-content .filters button:hover {
+  border-color: var(--ink);
+}
+.mechatronics-content .cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.mechatronics-content .card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #ccd9e1;
+  border-radius: 11px;
+  background: white;
+  box-shadow: 0 3px 11px #1a3a4e06;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.mechatronics-content .card:hover {
+  border-color: #7d9daf;
+  box-shadow: 0 5px 16px #1a3a4e10;
+}
+.mechatronics-content .card-content {
+  padding: 14px 14px 12px;
+  flex: 1;
+}
+.mechatronics-content .card-category {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #55758b;
+}
+.mechatronics-content .figure {
+  height: 100px;
+  margin: 0 0 12px;
+  border: 1px solid #cfdee5;
+  background: #edf3f5;
+  border-radius: 5px;
+  overflow: hidden;
+  aspect-ratio: auto;
+}
+.mechatronics-content .figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mechatronics-content .card h3 {
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+.mechatronics-content .card p.description {
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 0;
+}
+.mechatronics-content .card-footer {
+  padding: 8px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #e1e8ed;
+  min-height: 46px;
+}
+.mechatronics-content .features {
+  color: #526477;
+  font-size: 12px;
+  line-height: 1.4;
+  max-width: 44%;
+}
+.mechatronics-content .card-footer a {
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.4;
+  flex: none;
+  text-decoration: none;
+  padding: 7px 0;
+}
+.mechatronics-content .card-footer a:hover {
+  text-decoration: underline;
+}
+.mechatronics-content .course-notes {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.mechatronics-content .site-footer {
+  padding: 24px max(28px, calc((100vw - 1320px) / 2));
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  color: #526477;
+  font-size: 14px;
+}
+.mechatronics-content .site-footer p {
+  margin: 0;
+  max-width: 65ch;
+}
+.mechatronics-content .site-footer strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+@media (max-width: 1100px) {
+  .mechatronics-content .site-header {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  .mechatronics-content .brand {
+    width: 100px;
+  }
+  .mechatronics-content .menu {
+    display: block;
+    margin-left: auto;
+  }
+  .mechatronics-content .site-nav {
+    flex-basis: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    padding-top: 12px;
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .mechatronics-content .site-header[data-menu-open="false"] .site-nav {
+    display: none;
+  }
+  .mechatronics-content .site-nav a {
+    min-height: 44px;
+    white-space: normal;
+  }
+  .mechatronics-content .site-nav .join {
+    margin: 0;
+    padding: 8px 0;
+    border: 0;
+  }
+  .mechatronics-content .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .mechatronics-content .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 750px) {
+  .mechatronics-content .affiliation span:last-child {
+    display: none;
+  }
+  .mechatronics-content {
+    padding: 24px 20px 40px;
+  }
+  .mechatronics-content .site-header {
+    padding: 16px 20px;
+  }
+  .mechatronics-content .affiliation {
+    padding: 9px 20px;
+  }
+  .mechatronics-content .hero h1 {
+    max-width: 20ch;
+    font-size: 37px;
+  }
+  .mechatronics-content .lead {
+    font-size: 19px;
+  }
+  .mechatronics-content .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .mechatronics-content .collection-bar {
+    align-items: start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mechatronics-content .collection-bar h2 {
+    font-size: 25px;
+  }
+  .mechatronics-content .draft-note {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+  .mechatronics-content .site-footer {
+    padding: 22px 20px;
+    display: block;
+  }
+  .mechatronics-content .site-footer p + p {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .mechatronics-content .cards {
+    grid-template-columns: 1fr;
+  }
+  .mechatronics-content .card h3 {
+    font-size: 20px;
+  }
+  .mechatronics-content .figure {
+    height: 104px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mechatronics-content * {
+    transition: none !important;
+  }
+}
+.mechatronics-content .shop-wit {
+  font-size: 16px;
+  color: #07508b;
+  margin: 18px 0 0;
+  line-height: 1.5;
+  font-style: italic;
+}
+.mechatronics-content .machine-connection {
+  padding: 24px 0 26px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 30px;
+}
+.mechatronics-content .machine-connection h2 {
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+}
+.mechatronics-content .machine-connection .eyebrow {
+  margin-bottom: 8px;
+}
+.mechatronics-content .machine-connection figure {
+  margin: 0;
+  max-width: 880px;
+}
+.mechatronics-content .diagram-scroll {
+  max-width: 100%;
+  overflow: auto;
+}
+.mechatronics-content .machine-connection img {
+  display: block;
+  width: 100%;
+  min-width: 660px;
+  height: auto;
+}
+.mechatronics-content .machine-connection figcaption {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.mechatronics-content .diagram-scroll:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.mechatronics-content .hero .intro {
+  max-width: 1000px;
+}
+.mechatronics-content .hero .lead {
+  max-width: 1000px;
+}
+
+.mechatronics-content .hero {
+  display: block;
+}
+.mechatronics-content p {
+  max-width: none;
+}
+.mechatronics-content .card p {
+  margin: 0;
+}
+.mechatronics-content {
+  --muted: #526477;
+  --blue: #315f7c;
+}
+.mechatronics-content .card-footer a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.mechatronics-content .card-footer {
+  gap: 8px;
+}
+.mechatronics-content .features {
+  max-width: 42%;
+}

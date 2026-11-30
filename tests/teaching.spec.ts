@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 
 const labs = [
-  "simulators.html",
   "architecture.html",
   "index.html",
   "timer.html",
@@ -34,7 +33,7 @@ for (const name of labs) {
     await expect(page.locator("h1")).toHaveCount(1);
     await expect(
       page.locator('.arms-main-nav a[aria-current="location"]'),
-    ).toHaveAttribute("href", "/teaching/");
+    ).toHaveAttribute("href", "/aems/learning-tools/");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `https://arms.engr.ucdavis.edu/teaching/mechatronics/${name}`,
@@ -63,8 +62,16 @@ test("Teaching navigation reaches the collection and the CPU lab", async ({
   await page
     .getByRole("link", { name: "Explore the mechatronics simulators" })
     .click();
-  await expect(page).toHaveURL(/\/teaching\/mechatronics\/simulators.html$/);
-  await page.getByRole("link", { name: /AVR CPU & Assembly Lab/ }).click();
+  await expect(page).toHaveURL(/\/aems\/learning-tools\/$/);
+  await page
+    .getByRole("link", { name: "Explore simulators", exact: true })
+    .click();
+  await expect(page).toHaveURL(/\/aems\/mechatronics\/$/);
+  await page
+    .locator(".card")
+    .filter({ has: page.getByRole("heading", { name: /CPU/ }) })
+    .getByRole("link", { name: /Open simulator/ })
+    .click();
   await expect(page).toHaveURL(/\/teaching\/mechatronics\/index.html$/);
   await expect(page.locator("#title")).not.toBeEmpty();
   await page.getByRole("button", { name: "Fetch", exact: false }).click();
@@ -74,7 +81,7 @@ test("Teaching navigation reaches the collection and the CPU lab", async ({
 test("Teaching header supports keyboard and mobile navigation", async ({
   page,
 }, testInfo) => {
-  await page.goto("/teaching/mechatronics/simulators.html");
+  await page.goto("/teaching/mechatronics/index.html");
   await page.keyboard.press("Tab");
   await expect(page.locator(".arms-skip-link")).toBeFocused();
   await page.keyboard.press("Enter");
@@ -91,9 +98,9 @@ test("Teaching header supports keyboard and mobile navigation", async ({
   }
   await page
     .locator(".arms-course-trail")
-    .getByRole("link", { name: "Teaching", exact: true })
+    .getByRole("link", { name: "Learning tools", exact: true })
     .click();
-  await expect(page).toHaveURL(/\/teaching\/$/);
+  await expect(page).toHaveURL(/\/aems\/learning-tools\/$/);
 });
 
 test("The AVR instruction reference PDF is available", async ({ request }) => {

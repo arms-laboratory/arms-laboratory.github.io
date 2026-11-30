@@ -1,0 +1,117 @@
+---
+import "../styles/aems.css";
+interface Props {
+  title: string;
+  description: string;
+  panel: string;
+  current: string;
+}
+const { title, description, panel, current } = Astro.props;
+const nav = [
+  ["/aems/", "AEMS home"],
+  ["/aems/concept/", "Concept"],
+  ["/aems/virtual-shop/", "Virtual shop"],
+  ["/aems/learning-tools/", "Learning tools"],
+  ["/aems/development/", "Development"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f8f8f4" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <title>{title} | AEMS, ARMS Laboratory, UC Davis</title>
+  </head>
+  <body>
+    <a class="aems-skip" href="#main">
+      Skip to content
+    </a>
+    <div id={`panel-${panel}`} class="panel">
+      <div class="site">
+        <div class="affiliation">
+          <span>University of California, Davis</span>
+          <span>Mechanical and Aerospace Engineering</span>
+        </div>
+        <header class="site-header">
+          <a href="/aems/" class="brand">
+            <img
+              class="logo"
+              src="/images/aems/logo-12544d49836d.png"
+              alt="AEMS — Advanced Education for Manufacturing Systems"
+              width="1710"
+              height="919"
+              decoding="async"
+            />
+            <span class="aems-affiliation">
+              <span class="affiliation-line">An educational initiative</span>
+              <span class="affiliation-line">of ARMS Laboratory</span>
+            </span>
+          </a>
+          <button
+            class="aems-menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="aems-nav"
+            hidden
+          >
+            Menu
+          </button>
+          <nav id="aems-nav" class="nav" aria-label="AEMS navigation">
+            {nav.map(([href, label]) => (
+              <a
+                href={href}
+                aria-current={current === href ? "page" : undefined}
+              >
+                {label}
+              </a>
+            ))}
+            <a class="back" href="/">
+              ARMS Laboratory
+            </a>
+          </nav>
+        </header>
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+        <footer class="aems-site-footer">
+          <div>
+            <p>AEMS · Advanced Education for Manufacturing Systems</p>
+            <p>Aiming higher. Through education and exploration.</p>
+            <p>An educational initiative of ARMS Laboratory · UC Davis</p>
+          </div>
+          <nav aria-label="Footer navigation">
+            <a href="/aems/participate/">Student participation</a>
+            <a href="/">ARMS Laboratory</a>
+            <a
+              href="https://www.ucdavis.edu/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              UC Davis
+            </a>
+            <a
+              href="https://mae.ucdavis.edu/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              UC Davis MAE
+            </a>
+          </nav>
+        </footer>
+      </div>
+    </div>
+    <script src="/js/aems-navigation.js" is:inline defer></script>
+    <!-- Cloudflare Web Analytics -->
+    <script
+      is:inline
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token":"247f698ba5954151a2c0c271ada5b08b"}'
+    ></script>
+  </body>
+</html>

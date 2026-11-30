@@ -1,0 +1,13 @@
+---
+import Aems from "../../layouts/Aems.astro";
+import content from "../../content/aems/virtual-shop.html?raw";
+---
+
+<Aems
+  title="Virtual shop"
+  description="Our virtual machine shop is taking shape. Explore the learning tools or help build AEMS."
+  panel="shop"
+  current="/aems/virtual-shop/"
+>
+  <Fragment set:html={content} />
+</Aems>

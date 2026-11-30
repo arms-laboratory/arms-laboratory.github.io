@@ -1,0 +1,13 @@
+---
+import Aems from "../../layouts/Aems.astro";
+import content from "../../content/aems/index.html?raw";
+---
+
+<Aems
+  title="Aiming higher"
+  description="A physics-based virtual machine shop connecting design, manufacturing, and measurement."
+  panel="a"
+  current="/aems/"
+>
+  <Fragment set:html={content} />
+</Aems>

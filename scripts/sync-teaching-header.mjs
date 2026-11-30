@@ -8,6 +8,8 @@ const template = readFileSync(
 for (const name of readdirSync(directory).filter((name) =>
   name.endsWith(".html"),
 )) {
+  // The proposal URL intentionally forwards to the AEMS learning directory.
+  if (name === "simulators.html") continue;
   const path = new URL(name, directory);
   const original = readFileSync(path, "utf8");
   const updated = original.replace(

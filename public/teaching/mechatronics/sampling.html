@@ -13,14 +13,14 @@
   <header class="arms-site-header">
     <a
       class="arms-brand"
-      href="https://arms.engr.ucdavis.edu/"
-      aria-label="ARMS Laboratory home"
+      href="/aems/"
+      aria-label="AEMS home"
     >
       <img
-        src="../assets/arms-logo.svg"
-        alt="ARMS Laboratory"
-        width="1500"
-        height="806"
+        src="/images/aems/logo-12544d49836d.png"
+        alt="AEMS — Advanced Education for Manufacturing Systems"
+        width="600"
+        height="320"
       />
     </a>
     <button
@@ -32,25 +32,12 @@
     >
       Menu <span aria-hidden="true">+</span>
     </button>
-    <nav id="arms-main-nav" class="arms-main-nav" aria-label="Main navigation">
-      <a href="https://arms.engr.ucdavis.edu/">Home</a>
-      <a href="https://arms.engr.ucdavis.edu/research/">Research</a>
-      <a href="https://arms.engr.ucdavis.edu/members/">People</a>
-      <a href="https://arms.engr.ucdavis.edu/about/">About</a>
-      <a href="https://arms.engr.ucdavis.edu/publications/">Publications</a>
-      <a href="/teaching/" aria-current="location">Teaching</a>
-      <a href="https://arms.engr.ucdavis.edu/visit/">Contact &amp; Visit</a>
-      <a
-        class="arms-nav-join"
-        href="https://arms.engr.ucdavis.edu/open-positions/"
-        >Join ARMS</a
-      >
-    </nav>
+    <nav id="arms-main-nav" class="arms-main-nav" aria-label="AEMS navigation"><a href="/aems/">AEMS home</a><a href="/aems/concept/">Concept</a><a href="/aems/virtual-shop/">Virtual shop</a><a href="/aems/learning-tools/" aria-current="location">Learning tools</a><a href="/aems/development/">Development</a><a href="/">ARMS Laboratory</a></nav>
   </header>
 </div>
 <!-- ARMS HEADER END -->
 
-<main class="shell" id="teaching-content" tabindex="-1"><nav class="arms-course-trail" aria-label="Course navigation"><a href="/teaching/">Teaching</a><span aria-hidden="true">/</span><a href="simulators.html">All simulators</a><span aria-hidden="true">/</span><span aria-current="page">Position Counter &amp; Sampling Lab</span></nav>
+<main class="shell" id="teaching-content" tabindex="-1"><nav class="arms-course-trail" aria-label="Course navigation"><a href="/aems/learning-tools/">Learning tools</a><span aria-hidden="true">/</span><a href="/aems/mechatronics/">All simulators</a><span aria-hidden="true">/</span><span aria-current="page">Position Counter &amp; Sampling Lab</span></nav>
 <header><div><div class="eyebrow">EME154 · Interactive Lab</div><h1>When a count hides the motion.</h1><p>Explore the prescaler counter: reconstruct position from periodic counter readings.</p></div><nav class="related-links" aria-label="Related labs"><a href="encoder.html">Encoder lab</a><a href="speed-calculator.html">Speed calculator</a></nav></header>
 <section class="lesson-box"><label for="preset">Choose a demonstration </label><select id="preset"><option value="proper">01 · Proper sampling · +5 counts</option><option value="improper">02 · Improper sampling · +11 counts</option><option value="experiment">03 · Experiment with parameters</option><option value="lecture">16 bit at 3000 RPM</option></select><h2 id="lesson-title"></h2><p id="lesson"></p></section>
 <div class="encoder-layout"><form id="settings" class="controls"><h2>Sampling design</h2><label>Counter width, m<select id="bits"><option value="4">4 bit · 0–15</option><option value="8">8 bit · 0–255</option><option value="16">16 bit · 0–65,535</option></select></label><label>Encoder cycles / revolution<input id="cycles" type="number" min="1" max="65536" step="1" value="16" required></label><label>Decoding<select id="decode"><option value="1">×1</option><option value="2">×2</option><option value="4">×4</option></select></label><label>Shaft speed (RPM)<input id="rpm" type="number" min="-10000" max="10000" step="any" value="18.75" required></label><label>Sampling interval, Ts (ms)<input id="ts" type="number" min="0.001" max="1000000" step="any" value="1000" required></label><label>Initial counter reading<input id="initial" type="number" min="0" max="15" step="1" value="12" required></label><button class="primary">Apply & reset</button><button id="boundary" type="button">Try the exact boundary</button><button id="reverse" type="button">Reverse & reset</button><p id="dirty" class="scope" hidden>Unapplied changes. The plots use the last applied settings.</p><p id="error" class="error" role="alert"></p><p class="scope">This prescaler is a finite position counter. It is distinct from a timer clock divider.</p></form>

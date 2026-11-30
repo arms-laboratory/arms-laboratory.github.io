@@ -1,0 +1,13 @@
+---
+import Aems from "../../layouts/Aems.astro";
+import content from "../../content/aems/concept.html?raw";
+---
+
+<Aems
+  title="The AEMS concept"
+  description="A connected manufacturing learning environment grounded in physical models and machine measurements."
+  panel="vision"
+  current="/aems/concept/"
+>
+  <Fragment set:html={content} />
+</Aems>
