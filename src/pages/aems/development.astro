@@ -1,0 +1,13 @@
+---
+import Aems from "../../layouts/Aems.astro";
+import content from "../../content/aems/development.html?raw";
+---
+
+<Aems
+  title="Development"
+  description="The AEMS development roadmap, current capabilities, evidence, and opportunities to participate."
+  panel="roadmap"
+  current="/aems/development/"
+>
+  <Fragment set:html={content} />
+</Aems>

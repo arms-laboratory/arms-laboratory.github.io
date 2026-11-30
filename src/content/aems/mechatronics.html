@@ -1,0 +1,2285 @@
+<div class="mechatronics-content">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/aems/learning-tools/">Learning tools</a
+    ><span aria-hidden="true">/</span
+    ><span aria-current="page">Mechatronics</span>
+  </nav>
+  <section class="hero" aria-labelledby="page-title">
+    <p class="eyebrow">AEMS / Interactive learning</p>
+    <h1 id="page-title">Mechatronics for manufacturing.</h1>
+    <p class="lead">
+      Manufacturing machines bring together precision mechanisms, sensors,
+      controllers, and actuators.
+    </p>
+    <p class="intro">
+      A CNC machine turns a toolpath into coordinated motion. Explore the
+      principles behind that motion, from embedded code and timing to position
+      measurement, feedback, and motor drives. Change a setting and consider
+      what it means for the machine, the tool, and the part.
+    </p>
+    <p class="shop-wit">The controller has a plan. The machine has inertia.</p>
+  </section>
+  <section
+    class="machine-connection"
+    aria-labelledby="machine-connection-title"
+  >
+    <div>
+      <p class="eyebrow">From code to a cut</p>
+      <h2 id="machine-connection-title">The ideas behind precise motion.</h2>
+    </div>
+    <figure>
+      <div
+        class="diagram-scroll"
+        tabindex="0"
+        role="group"
+        aria-label="Position control feedback diagram"
+      >
+        <img
+          src="/images/aems/figure-440d35ee4163.svg"
+          alt="A commanded position enters a controller. A motor and drive move the machine axis. An encoder measures position and returns it to the controller as feedback."
+          width="631"
+          height="168"
+          decoding="async"
+        />
+      </div>
+      <figcaption>
+        A conceptual position-control loop. The learning tools explore its
+        underlying ideas.
+      </figcaption>
+    </figure>
+  </section>
+  <section aria-labelledby="collection-title">
+    <div class="collection-bar">
+      <h2 id="collection-title">Choose a system. Follow what happens.</h2>
+      <p
+        class="result-count"
+        id="result-count"
+        role="status"
+        aria-live="polite"
+      >
+        9 simulators · 2 calculators
+      </p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter tools by topic" hidden>
+      <button type="button" data-category="all" aria-pressed="true">
+        All tools</button
+      ><button
+        type="button"
+        data-category="Microcontrollers and timing"
+        aria-pressed="false"
+      >
+        Microcontrollers & timing</button
+      ><button
+        type="button"
+        data-category="Motion and measurement"
+        aria-pressed="false"
+      >
+        Motion & measurement</button
+      ><button
+        type="button"
+        data-category="Control and drives"
+        aria-pressed="false"
+      >
+        Control & drives</button
+      ><button
+        type="button"
+        data-category="Companion calculators"
+        aria-pressed="false"
+      >
+        Calculators
+      </button>
+    </div>
+    <div class="cards">
+      <article
+        class="card"
+        data-category="Microcontrollers and timing"
+        aria-labelledby="title-architecture"
+      >
+        <div class="card-content">
+          <p class="card-category">AVR architecture</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="Flash feeds the CPU through a program pathway. Registers and the ALU share a data pathway with SRAM; EEPROM is persistent storage."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <rect
+                x="22"
+                y="51"
+                width="120"
+                height="65"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="82.0"
+                y="79.5"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                Flash
+              </text>
+              <text
+                x="82.0"
+                y="100.5"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                Program memory
+              </text>
+              <rect
+                x="202"
+                y="57"
+                width="157"
+                height="125"
+                rx="7"
+                fill="#dce9ee"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="280"
+                y="83"
+                fill="#18364b"
+                font-size="17"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                CPU
+              </text>
+              <rect
+                x="216"
+                y="99"
+                width="59"
+                height="60"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="245.5"
+                y="125.0"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                GPRs
+              </text>
+              <text
+                x="245.5"
+                y="146.0"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                32 × 8
+              </text>
+              <rect
+                x="285"
+                y="99"
+                width="59"
+                height="60"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="314.5"
+                y="134.0"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                ALU
+              </text>
+              <rect
+                x="420"
+                y="51"
+                width="119"
+                height="65"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="479.5"
+                y="79.5"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                SRAM
+              </text>
+              <text
+                x="479.5"
+                y="100.5"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                Data memory
+              </text>
+              <rect
+                x="420"
+                y="147"
+                width="119"
+                height="55"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="479.5"
+                y="170.5"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                EEPROM
+              </text>
+              <text
+                x="479.5"
+                y="191.5"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                Persistent data
+              </text>
+              <path
+                d="M142 83 H190 M183 77 L190 83 L183 89"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M359 83 H420 M367 77 L359 83 L367 89 M412 77 L420 83 L412 89"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M359 160 H393 V175 H420"
+                fill="none"
+                stroke="#b85e3e"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="171"
+                y="65"
+                fill="#426f87"
+                font-size="12"
+                font-weight="600"
+                text-anchor="middle"
+              >
+                code
+              </text>
+              <text
+                x="390"
+                y="65"
+                fill="#087e72"
+                font-size="12"
+                font-weight="600"
+                text-anchor="middle"
+              >
+                data
+              </text>
+              <rect
+                x="39"
+                y="157"
+                width="87"
+                height="39"
+                rx="7"
+                fill="#e5eef1"
+                stroke="#b6cbd4"
+                stroke-width="2"
+              />
+              <text
+                x="82"
+                y="182"
+                fill="#18364b"
+                font-size="17"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                PC
+              </text>
+              <path
+                d="M82 157 V126"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="280"
+                y="222"
+                fill="#526477"
+                font-size="13"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                Separate program and data pathways
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-architecture">AVR Architecture Explorer</h3>
+          <p class="description">
+            Follow buses, memory, and the ALU to understand how embedded
+            controllers process commands and sensor data.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/architecture.html"
+            aria-label="Open simulator: AVR Architecture Explorer"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Microcontrollers and timing"
+        aria-labelledby="title-assembly"
+      >
+        <div class="card-content">
+          <p class="card-category">AVR assembly</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="The ADD instruction is selected in a load, add, store program. Registers contain 15 and 171; the ALU produces 186."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <rect
+                x="21"
+                y="31"
+                width="277"
+                height="177"
+                rx="7"
+                fill="#18364b"
+                stroke="#18364b"
+                stroke-width="2"
+              />
+              <text
+                x="40"
+                y="58"
+                fill="#b6cbd4"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                PROGRAM MEMORY
+              </text>
+              <text
+                x="45"
+                y="94"
+                fill="#fff"
+                font-size="17"
+                font-weight="400"
+                text-anchor="start"
+              >
+                LDS R2, 0x0100
+              </text>
+              <rect
+                x="32"
+                y="108"
+                width="253"
+                height="33"
+                rx="4"
+                fill="#31576a"
+                stroke="#31576a"
+                stroke-width="2"
+              />
+              <text
+                x="45"
+                y="131"
+                fill="#fff"
+                font-size="17"
+                font-weight="600"
+                text-anchor="start"
+              >
+                ADD R2, R1
+              </text>
+              <text
+                x="45"
+                y="168"
+                fill="#fff"
+                font-size="17"
+                font-weight="400"
+                text-anchor="start"
+              >
+                STS 0x0100, R2
+              </text>
+              <rect
+                x="329"
+                y="35"
+                width="91"
+                height="62"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="374.5"
+                y="62.0"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                R2
+              </text>
+              <text
+                x="374.5"
+                y="83.0"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                15
+              </text>
+              <rect
+                x="438"
+                y="35"
+                width="100"
+                height="62"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="488.0"
+                y="62.0"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                R1
+              </text>
+              <text
+                x="488.0"
+                y="83.0"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                171
+              </text>
+              <path
+                d="M373 97 V119 H485 V97"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <rect
+                x="338"
+                y="130"
+                width="190"
+                height="69"
+                rx="7"
+                fill="#dceee8"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <text
+                x="433.0"
+                y="160.5"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                15 + 171 = 186
+              </text>
+              <text
+                x="433.0"
+                y="181.5"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                8-bit addition
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-assembly">AVR CPU &amp; Assembly Lab</h3>
+          <p class="description">
+            Step through instructions and registers, the building blocks of
+            embedded machine-control logic.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/index.html"
+            aria-label="Open simulator: AVR CPU &amp; Assembly Lab"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Microcontrollers and timing"
+        aria-labelledby="title-timer"
+      >
+        <div class="card-content">
+          <p class="card-category">Timers</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="A CTC counter rises from zero to OCR1A 199, then restarts. At 16 MHz with a prescaler of eight, compare matches occur every 100 microseconds."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <text
+                x="30"
+                y="32"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                TIMER1 · CTC MODE
+              </text>
+              <rect
+                x="363"
+                y="15"
+                width="169"
+                height="30"
+                rx="5"
+                fill="#fff"
+                stroke="#b6cbd4"
+                stroke-width="2"
+              />
+              <text
+                x="448"
+                y="35"
+                fill="#18364b"
+                font-size="14"
+                font-weight="600"
+                text-anchor="middle"
+              >
+                OCR1A = 199
+              </text>
+              <path
+                d="M54 182 L527 182"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M54 60 L54 182"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M54 69 L527 69"
+                fill="none"
+                stroke="#c8aa6d"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-dasharray="5 5"
+              />
+              <text
+                x="43"
+                y="74"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="end"
+              >
+                199
+              </text>
+              <text
+                x="43"
+                y="185"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="end"
+              >
+                0
+              </text>
+              <path
+                d="M54 182 L208 69 V182 L362 69 V182 L516 69"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="208"
+                cy="69"
+                r="5"
+                fill="#d8ae51"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="362"
+                cy="69"
+                r="5"
+                fill="#d8ae51"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="516"
+                cy="69"
+                r="5"
+                fill="#d8ae51"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <text
+                x="52"
+                y="217"
+                fill="#426f87"
+                font-size="14"
+                font-weight="600"
+                text-anchor="start"
+              >
+                16 MHz / 8
+              </text>
+              <text
+                x="526"
+                y="217"
+                fill="#087e72"
+                font-size="14"
+                font-weight="600"
+                text-anchor="end"
+              >
+                Compare every 100 µs
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-timer">Timer Lab</h3>
+          <p class="description">
+            Connect clock ticks and compare events to the regular timing needed
+            for sensing and control.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/timer.html"
+            aria-label="Open simulator: Timer Lab"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Microcontrollers and timing"
+        aria-labelledby="title-interrupt"
+      >
+        <div class="card-content">
+          <p class="card-category">Interrupts</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="The main program pauses when an enabled compare interrupt is serviced. The interrupt service routine runs, then returns to the main program."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <text
+                x="28"
+                y="34"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                A COMPARE MATCH CHANGES THE FLOW
+              </text>
+              <text
+                x="27"
+                y="91"
+                fill="#18364b"
+                font-size="14"
+                font-weight="600"
+                text-anchor="start"
+              >
+                Main
+              </text>
+              <text
+                x="32"
+                y="167"
+                fill="#087e72"
+                font-size="14"
+                font-weight="650"
+                text-anchor="start"
+              >
+                ISR
+              </text>
+              <path
+                d="M89 85 L511 85"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-dasharray="4 6"
+              />
+              <path
+                d="M89 160 L511 160"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-dasharray="4 6"
+              />
+              <path
+                d="M89 85 H210 V160 H365 V85 H511"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="210"
+                cy="85"
+                r="7"
+                fill="#d8ae51"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="365"
+                cy="85"
+                r="5"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="3"
+              />
+              <text
+                x="210"
+                y="62"
+                fill="#b85e3e"
+                font-size="13"
+                font-weight="600"
+                text-anchor="middle"
+              >
+                Compare
+              </text>
+              <text
+                x="365"
+                y="62"
+                fill="#087e72"
+                font-size="13"
+                font-weight="600"
+                text-anchor="middle"
+              >
+                Return
+              </text>
+              <rect
+                x="226"
+                y="134"
+                width="123"
+                height="50"
+                rx="6"
+                fill="#deede8"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <text
+                x="287"
+                y="164"
+                fill="#087e72"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                Run ISR
+              </text>
+              <text
+                x="28"
+                y="219"
+                fill="#526477"
+                font-size="13"
+                font-weight="500"
+                text-anchor="start"
+              >
+                Observe the interrupt gates, pending flag, and return PC.
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-interrupt">Timer Interrupt Lab</h3>
+          <p class="description">
+            Follow timed events into an interrupt routine, a building block for
+            sensing and actuator updates.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/interrupt.html"
+            aria-label="Open simulator: Timer Interrupt Lab"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Motion and measurement"
+        aria-labelledby="title-encoder"
+      >
+        <div class="card-content">
+          <p class="card-category">Encoders</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="An encoder disc passes two sensors. The A and B square waves are offset by one quarter of a cycle, allowing direction and edge counts to be measured."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <circle
+                cx="113"
+                cy="118"
+                r="77"
+                fill="#dce9ee"
+                stroke="#426f87"
+                stroke-width="3"
+              />
+              <path
+                d="M170.0 118.0 L182.0 118.0"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M165.66 139.81 L176.75 144.41"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M153.31 158.31 L161.79 166.79"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M134.81 170.66 L139.41 181.75"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M113.0 175.0 L113.0 187.0"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M91.19 170.66 L86.59 181.75"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M72.69 158.31 L64.21 166.79"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M60.34 139.81 L49.25 144.41"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M56.0 118.0 L44.0 118.0"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M60.34 96.19 L49.25 91.59"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M72.69 77.69 L64.21 69.21"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M91.19 65.34 L86.59 54.25"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M113.0 61.0 L113.0 49.0"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M134.81 65.34 L139.41 54.25"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M153.31 77.69 L161.79 69.21"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M165.66 96.19 L176.75 91.59"
+                fill="none"
+                stroke="#a1bcc8"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="113"
+                cy="118"
+                r="22"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="3"
+              />
+              <path
+                d="M83 22 C127 7 172 26 191 58 M180 56 L192 59 L194 46"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <rect
+                x="169"
+                y="78"
+                width="27"
+                height="16"
+                rx="3"
+                fill="#087e72"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <rect
+                x="175"
+                y="113"
+                width="27"
+                height="16"
+                rx="3"
+                fill="#b85e3e"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <text
+                x="230"
+                y="79"
+                fill="#087e72"
+                font-size="15"
+                font-weight="700"
+                text-anchor="start"
+              >
+                A
+              </text>
+              <text
+                x="230"
+                y="146"
+                fill="#b85e3e"
+                font-size="15"
+                font-weight="700"
+                text-anchor="start"
+              >
+                B
+              </text>
+              <path
+                d="M260 91 H280 V56 H320 V91 H360 V56 H400 V91 H440 V56 H480 V91 H526"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M260 158 H300 V123 H340 V158 H380 V123 H420 V158 H460 V123 H500 V158 H526"
+                fill="none"
+                stroke="#b85e3e"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="282"
+                y="210"
+                fill="#526477"
+                font-size="14"
+                font-weight="600"
+                text-anchor="start"
+              >
+                A/B phase reveals direction
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-encoder">Encoder &amp; Speed Lab</h3>
+          <p class="description">
+            Read quadrature signals to track spindle rotation or axis motion
+            through counts and measured speed.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/encoder.html"
+            aria-label="Open simulator: Encoder &amp; Speed Lab"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Motion and measurement"
+        aria-labelledby="title-sampling"
+      >
+        <div class="card-content">
+          <p class="card-category">Position sampling</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="Samples advance by five counts. The reconstructed position rises to thirty while the four-bit hardware counter wraps after fifteen."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <text
+                x="27"
+                y="31"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                RAW COUNTS AND RECONSTRUCTED POSITION
+              </text>
+              <path
+                d="M57 180 L526 180"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M57 51 L57 180"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="44"
+                y="61"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="end"
+              >
+                30
+              </text>
+              <text
+                x="44"
+                y="184"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="end"
+              >
+                0
+              </text>
+              <path
+                d="M64 180 L138 160 L212 140 L286 120 L360 100 L434 80 L508 60"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="64"
+                cy="180"
+                r="4"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <circle
+                cx="138"
+                cy="160"
+                r="4"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <circle
+                cx="212"
+                cy="140"
+                r="4"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <circle
+                cx="286"
+                cy="120"
+                r="4"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <circle
+                cx="360"
+                cy="100"
+                r="4"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <circle
+                cx="434"
+                cy="80"
+                r="4"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <circle
+                cx="508"
+                cy="60"
+                r="4"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <path
+                d="M64 180 L138 160 L212 140 L286 120 L360 164 L434 144 L508 124"
+                fill="none"
+                stroke="#b85e3e"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="64"
+                cy="180"
+                r="4"
+                fill="#fff"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="138"
+                cy="160"
+                r="4"
+                fill="#fff"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="212"
+                cy="140"
+                r="4"
+                fill="#fff"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="286"
+                cy="120"
+                r="4"
+                fill="#fff"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="360"
+                cy="164"
+                r="4"
+                fill="#fff"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="434"
+                cy="144"
+                r="4"
+                fill="#fff"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <circle
+                cx="508"
+                cy="124"
+                r="4"
+                fill="#fff"
+                stroke="#b85e3e"
+                stroke-width="2"
+              />
+              <text
+                x="97"
+                y="213"
+                fill="#087e72"
+                font-size="13"
+                font-weight="600"
+                text-anchor="start"
+              >
+                Unwrapped position
+              </text>
+              <text
+                x="330"
+                y="213"
+                fill="#b85e3e"
+                font-size="13"
+                font-weight="600"
+                text-anchor="start"
+              >
+                4-bit counter
+              </text>
+              <text
+                x="523"
+                y="194"
+                fill="#526477"
+                font-size="11"
+                font-weight="400"
+                text-anchor="end"
+              >
+                samples
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-sampling">Position Counter &amp; Sampling Lab</h3>
+          <p class="description">
+            Explore how sample timing and counter wraparound change the motion a
+            controller thinks it sees.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/sampling.html"
+            aria-label="Open simulator: Position Counter &amp; Sampling Lab"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Motion and measurement"
+        aria-labelledby="title-frequency"
+      >
+        <div class="card-content">
+          <p class="card-category">Frequency response</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="A first-order response rolls off with frequency. At cutoff, the output sinusoid has about 0.707 of the input amplitude and lags by forty-five degrees."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <text
+                x="29"
+                y="30"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                FREQUENCY RESPONSE
+              </text>
+              <path
+                d="M43 178 L259 178"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M43 58 L43 178"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M43.00 66.20 L45.10 66.22 L47.20 66.24 L49.30 66.26 L51.40 66.29 L53.50 66.31 L55.60 66.34 L57.70 66.38 L59.80 66.41 L61.90 66.45 L64.00 66.50 L66.10 66.54 L68.20 66.59 L70.30 66.65 L72.40 66.71 L74.50 66.78 L76.60 66.85 L78.70 66.93 L80.80 67.02 L82.90 67.12 L85.00 67.22 L87.10 67.34 L89.20 67.46 L91.30 67.60 L93.40 67.74 L95.50 67.90 L97.60 68.08 L99.70 68.27 L101.80 68.47 L103.90 68.70 L106.00 68.94 L108.10 69.20 L110.20 69.48 L112.30 69.79 L114.40 70.12 L116.50 70.48 L118.60 70.86 L120.70 71.27 L122.80 71.71 L124.90 72.19 L127.00 72.69 L129.10 73.24 L131.20 73.81 L133.30 74.43 L135.40 75.08 L137.50 75.77 L139.60 76.50 L141.70 77.28 L143.80 78.09 L145.90 78.95 L148.00 79.85 L150.10 80.79 L152.20 81.77 L154.30 82.80 L156.40 83.86 L158.50 84.97 L160.60 86.12 L162.70 87.31 L164.80 88.53 L166.90 89.80 L169.00 91.09 L171.10 92.43 L173.20 93.79 L175.30 95.19 L177.40 96.62 L179.50 98.08 L181.60 99.56 L183.70 101.07 L185.80 102.60 L187.90 104.16 L190.00 105.74 L192.10 107.34 L194.20 108.95 L196.30 110.59 L198.40 112.24 L200.50 113.90 L202.60 115.58 L204.70 117.28 L206.80 118.98 L208.90 120.70 L211.00 122.42 L213.10 124.16 L215.20 125.90 L217.30 127.65 L219.40 129.41 L221.50 131.18 L223.60 132.95 L225.70 134.73 L227.80 136.51 L229.90 138.30 L232.00 140.10 L234.10 141.89 L236.20 143.69 L238.30 145.50 L240.40 147.30 L242.50 149.11 L244.60 150.93 L246.70 152.74 L248.80 154.56 L250.90 156.38 L253.00 158.20"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="148"
+                cy="79.84738"
+                r="5"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="157"
+                y="107"
+                fill="#426f87"
+                font-size="13"
+                font-weight="600"
+                text-anchor="start"
+              >
+                −3 dB
+              </text>
+              <text
+                x="43"
+                y="203"
+                fill="#526477"
+                font-size="13"
+                font-weight="600"
+                text-anchor="start"
+              >
+                Gain vs. frequency
+              </text>
+              <path
+                d="M304 118 L531 118"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M304.00 118.00 L306.25 112.11 L308.50 106.31 L310.75 100.70 L313.00 95.36 L315.25 90.37 L317.50 85.83 L319.75 81.79 L322.00 78.32 L324.25 75.47 L326.50 73.30 L328.75 71.83 L331.00 71.09 L333.25 71.09 L335.50 71.83 L337.75 73.30 L340.00 75.47 L342.25 78.32 L344.50 81.79 L346.75 85.83 L349.00 90.37 L351.25 95.36 L353.50 100.70 L355.75 106.31 L358.00 112.11 L360.25 118.00 L362.50 123.89 L364.75 129.69 L367.00 135.30 L369.25 140.64 L371.50 145.63 L373.75 150.17 L376.00 154.21 L378.25 157.68 L380.50 160.53 L382.75 162.70 L385.00 164.17 L387.25 164.91 L389.50 164.91 L391.75 164.17 L394.00 162.70 L396.25 160.53 L398.50 157.68 L400.75 154.21 L403.00 150.17 L405.25 145.63 L407.50 140.64 L409.75 135.30 L412.00 129.69 L414.25 123.89 L416.50 118.00 L418.75 112.11 L421.00 106.31 L423.25 100.70 L425.50 95.36 L427.75 90.37 L430.00 85.83 L432.25 81.79 L434.50 78.32 L436.75 75.47 L439.00 73.30 L441.25 71.83 L443.50 71.09 L445.75 71.09 L448.00 71.83 L450.25 73.30 L452.50 75.47 L454.75 78.32 L457.00 81.79 L459.25 85.83 L461.50 90.37 L463.75 95.36 L466.00 100.70 L468.25 106.31 L470.50 112.11 L472.75 118.00 L475.00 123.89 L477.25 129.69 L479.50 135.30 L481.75 140.64 L484.00 145.63 L486.25 150.17 L488.50 154.21 L490.75 157.68 L493.00 160.53 L495.25 162.70 L497.50 164.17 L499.75 164.91 L502.00 164.91 L504.25 164.17 L506.50 162.70 L508.75 160.53 L511.00 157.68 L513.25 154.21 L515.50 150.17 L517.75 145.63 L520.00 140.64 L522.25 135.30 L524.50 129.69 L526.75 123.89 L529.00 118.00"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M304.00 141.50 L306.25 138.37 L308.50 134.92 L310.75 131.20 L313.00 127.27 L315.25 123.20 L317.50 119.04 L319.75 114.87 L322.00 110.75 L324.25 106.74 L326.50 102.91 L328.75 99.32 L331.00 96.02 L333.25 93.07 L335.50 90.51 L337.75 88.39 L340.00 86.73 L342.25 85.57 L344.50 84.91 L346.75 84.78 L349.00 85.18 L351.25 86.09 L353.50 87.50 L355.75 89.39 L358.00 91.74 L360.25 94.50 L362.50 97.63 L364.75 101.08 L367.00 104.80 L369.25 108.73 L371.50 112.80 L373.75 116.96 L376.00 121.13 L378.25 125.25 L380.50 129.26 L382.75 133.09 L385.00 136.68 L387.25 139.98 L389.50 142.93 L391.75 145.49 L394.00 147.61 L396.25 149.27 L398.50 150.43 L400.75 151.09 L403.00 151.22 L405.25 150.82 L407.50 149.91 L409.75 148.50 L412.00 146.61 L414.25 144.26 L416.50 141.50 L418.75 138.37 L421.00 134.92 L423.25 131.20 L425.50 127.27 L427.75 123.20 L430.00 119.04 L432.25 114.87 L434.50 110.75 L436.75 106.74 L439.00 102.91 L441.25 99.32 L443.50 96.02 L445.75 93.07 L448.00 90.51 L450.25 88.39 L452.50 86.73 L454.75 85.57 L457.00 84.91 L459.25 84.78 L461.50 85.18 L463.75 86.09 L466.00 87.50 L468.25 89.39 L470.50 91.74 L472.75 94.50 L475.00 97.63 L477.25 101.08 L479.50 104.80 L481.75 108.73 L484.00 112.80 L486.25 116.96 L488.50 121.13 L490.75 125.25 L493.00 129.26 L495.25 133.09 L497.50 136.68 L499.75 139.98 L502.00 142.93 L504.25 145.49 L506.50 147.61 L508.75 149.27 L511.00 150.43 L513.25 151.09 L515.50 151.22 L517.75 150.82 L520.00 149.91 L522.25 148.50 L524.50 146.61 L526.75 144.26 L529.00 141.50"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="312"
+                y="62"
+                fill="#426f87"
+                font-size="13"
+                font-weight="600"
+                text-anchor="start"
+              >
+                Input
+              </text>
+              <text
+                x="462"
+                y="62"
+                fill="#087e72"
+                font-size="13"
+                font-weight="600"
+                text-anchor="start"
+              >
+                Output
+              </text>
+              <text
+                x="414"
+                y="203"
+                fill="#526477"
+                font-size="13"
+                font-weight="600"
+                text-anchor="middle"
+              >
+                Amplitude + phase lag
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-frequency">Frequency Response Lab</h3>
+          <p class="description">
+            Connect gain and phase to how a machine axis responds to changing
+            motion commands.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/frequency.html"
+            aria-label="Open simulator: Frequency Response Lab"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Control and drives"
+        aria-labelledby="title-position"
+      >
+        <div class="card-content">
+          <p class="card-category">Position control</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="A commanded position ramp and a lagging measured position illustrate following error. The command passes through a controller and a drive."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <text
+                x="28"
+                y="31"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                FOLLOW THE COMMAND
+              </text>
+              <path
+                d="M45 144 L512 144"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M45 48 L45 144"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M51 137 L495 55"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-dasharray="6 6"
+              />
+              <path
+                d="M51.00 137.00 L55.44 136.97 L59.88 136.89 L64.32 136.75 L68.76 136.57 L73.20 136.35 L77.64 136.08 L82.08 135.78 L86.52 135.44 L90.96 135.06 L95.40 134.66 L99.84 134.23 L104.28 133.77 L108.72 133.28 L113.16 132.78 L117.60 132.25 L122.04 131.70 L126.48 131.13 L130.92 130.55 L135.36 129.95 L139.80 129.33 L144.24 128.70 L148.68 128.06 L153.12 127.40 L157.56 126.73 L162.00 126.06 L166.44 125.37 L170.88 124.67 L175.32 123.97 L179.76 123.25 L184.20 122.53 L188.64 121.81 L193.08 121.07 L197.52 120.33 L201.96 119.59 L206.40 118.84 L210.84 118.08 L215.28 117.32 L219.72 116.56 L224.16 115.79 L228.60 115.02 L233.04 114.25 L237.48 113.47 L241.92 112.69 L246.36 111.90 L250.80 111.12 L255.24 110.33 L259.68 109.54 L264.12 108.75 L268.56 107.95 L273.00 107.16 L277.44 106.36 L281.88 105.56 L286.32 104.76 L290.76 103.96 L295.20 103.15 L299.64 102.35 L304.08 101.54 L308.52 100.74 L312.96 99.93 L317.40 99.12 L321.84 98.31 L326.28 97.50 L330.72 96.69 L335.16 95.88 L339.60 95.07 L344.04 94.26 L348.48 93.44 L352.92 92.63 L357.36 91.82 L361.80 91.00 L366.24 90.19 L370.68 89.37 L375.12 88.56 L379.56 87.74 L384.00 86.93 L388.44 86.11 L392.88 85.29 L397.32 84.48 L401.76 83.66 L406.20 82.84 L410.64 82.02 L415.08 81.21 L419.52 80.39 L423.96 79.57 L428.40 78.75 L432.84 77.94 L437.28 77.12 L441.72 76.30 L446.16 75.48 L450.60 74.66 L455.04 73.84 L459.48 73.02 L463.92 72.21 L468.36 71.39 L472.80 70.57 L477.24 69.75 L481.68 68.93 L486.12 68.11 L490.56 67.29 L495.00 66.47"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="88"
+                y="71"
+                fill="#426f87"
+                font-size="13"
+                font-weight="600"
+                text-anchor="start"
+              >
+                Command
+              </text>
+              <text
+                x="345"
+                y="129"
+                fill="#087e72"
+                font-size="13"
+                font-weight="600"
+                text-anchor="start"
+              >
+                Position
+              </text>
+              <rect
+                x="46"
+                y="175"
+                width="111"
+                height="38"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="101.5"
+                y="199.0"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                Command
+              </text>
+              <rect
+                x="222"
+                y="175"
+                width="111"
+                height="38"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="277.5"
+                y="199.0"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                Controller
+              </text>
+              <rect
+                x="399"
+                y="175"
+                width="111"
+                height="38"
+                rx="7"
+                fill="#dceee8"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <text
+                x="454.5"
+                y="199.0"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                Drive
+              </text>
+              <path
+                d="M157 194 H222 M333 194 H399"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </figure>
+          <h3 id="title-position">Position Control Lab</h3>
+          <p class="description">
+            Investigate following error, feedback, and feedforward in precise
+            tool or workpiece positioning.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/position.html"
+            aria-label="Open simulator: Position Control Lab"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Control and drives"
+        aria-labelledby="title-motor"
+      >
+        <div class="card-content">
+          <p class="card-category">Motor drives</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="Opposite diagonal switches form a conducting H-bridge path through a motor. A PWM signal controls the switching duty cycle."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <text
+                x="28"
+                y="30"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                H-BRIDGE
+              </text>
+              <text
+                x="366"
+                y="30"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                PWM DRIVE
+              </text>
+              <path
+                d="M60 56 L264 56"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="162"
+                y="49"
+                fill="#426f87"
+                font-size="13"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                +V
+              </text>
+              <path
+                d="M60 190 L264 190"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M79 56 L79 83"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M79 104 L79 142"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M79 164 L79 190"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M69 84 L89 103"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M69 143 L89 163"
+                fill="none"
+                stroke="#a9bcc5"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M245 56 L245 83"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M245 104 L245 142"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M245 164 L245 190"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M235 84 L255 103"
+                fill="none"
+                stroke="#a9bcc5"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M235 143 L255 163"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M79 123 L130 123"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M194 123 L245 123"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="162"
+                cy="123"
+                r="31"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="3"
+              />
+              <text
+                x="162"
+                y="131"
+                fill="#18364b"
+                font-size="24"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                M
+              </text>
+              <path
+                d="M331 102 V62 H375 V102 H400 V62 H444 V102 H469 V62 H513 V102"
+                fill="none"
+                stroke="#087e72"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M329 111 L527 111"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle
+                cx="410"
+                cy="167"
+                r="33"
+                fill="#dce9ee"
+                stroke="#426f87"
+                stroke-width="3"
+              />
+              <circle
+                cx="410"
+                cy="167"
+                r="8"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <path
+                d="M447 157 C467 184 436 212 410 208 M416 201 L408 209 L418 214"
+                fill="none"
+                stroke="#b85e3e"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <text
+                x="41"
+                y="222"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="start"
+              >
+                Switching paths set current direction
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-motor">Motor &amp; Drive Lab</h3>
+          <p class="description">
+            Explore PWM, H-bridges, and three-phase fields behind electrically
+            driven machine motion.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Interactive lab</span
+          ><a
+            href="/teaching/mechatronics/motor.html"
+            aria-label="Open simulator: Motor &amp; Drive Lab"
+            >Open simulator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Companion calculators"
+        aria-labelledby="title-timer-calculator"
+      >
+        <div class="card-content">
+          <p class="card-category">Timer setup</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="Timer1 at sixteen megahertz with a prescaler of eight and a one-millisecond period uses OCR1A 1999, giving a nominal event rate of one thousand hertz."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <text
+                x="27"
+                y="31"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                FROM A PERIOD TO TIMER REGISTERS
+              </text>
+              <rect
+                x="25"
+                y="49"
+                width="151"
+                height="55"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="100.5"
+                y="72.5"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                Timer1
+              </text>
+              <text
+                x="100.5"
+                y="93.5"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                16 MHz source
+              </text>
+              <rect
+                x="202"
+                y="49"
+                width="151"
+                height="55"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="277.5"
+                y="72.5"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                1 ms
+              </text>
+              <text
+                x="277.5"
+                y="93.5"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                Desired period
+              </text>
+              <rect
+                x="379"
+                y="49"
+                width="151"
+                height="55"
+                rx="7"
+                fill="#fff"
+                stroke="#426f87"
+                stroke-width="2"
+              />
+              <text
+                x="454.5"
+                y="72.5"
+                fill="#18364b"
+                font-size="16"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                ÷ 8
+              </text>
+              <text
+                x="454.5"
+                y="93.5"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                Prescaler
+              </text>
+              <rect
+                x="25"
+                y="126"
+                width="258"
+                height="83"
+                rx="7"
+                fill="#18364b"
+                stroke="#18364b"
+                stroke-width="2"
+              />
+              <text
+                x="44"
+                y="153"
+                fill="#b6cbd4"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                COMPARE REGISTER
+              </text>
+              <text
+                x="44"
+                y="187"
+                fill="#fff"
+                font-size="24"
+                font-weight="650"
+                text-anchor="start"
+              >
+                OCR1A = 1999
+              </text>
+              <rect
+                x="307"
+                y="126"
+                width="223"
+                height="83"
+                rx="7"
+                fill="#dceee8"
+                stroke="#087e72"
+                stroke-width="2"
+              />
+              <text
+                x="418"
+                y="162"
+                fill="#087e72"
+                font-size="25"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                1000 Hz
+              </text>
+              <text
+                x="418"
+                y="188"
+                fill="#087e72"
+                font-size="13"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                Nominal event rate
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-timer-calculator">Timer Calculator</h3>
+          <p class="description">
+            Choose timer settings for periodic sensing or control, then inspect
+            the generated Arduino code.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Calculator</span
+          ><a
+            href="/teaching/mechatronics/timer-calculator.html"
+            aria-label="Open calculator: Timer Calculator"
+            >Open calculator</a
+          >
+        </div>
+      </article>
+      <article
+        class="card"
+        data-category="Companion calculators"
+        aria-labelledby="title-speed-calculator"
+      >
+        <div class="card-content">
+          <p class="card-category">Measurement error</p>
+          <figure
+            class="figure"
+            role="img"
+            aria-label="On logarithmic axes, pulse-counting relative quantization error decreases with speed while pulse-duration relative error increases. Their crossing indicates a mathematical crossover."
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 560 240"
+              fill="none"
+              font-family="Segoe UI,Arial,sans-serif"
+            >
+              <text
+                x="28"
+                y="31"
+                fill="#526477"
+                font-size="12"
+                font-weight="650"
+                text-anchor="start"
+              >
+                COMPARE MEASUREMENT ERROR
+              </text>
+              <path
+                d="M56 181 L526 181"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M56 55 L56 181"
+                fill="none"
+                stroke="#b6cbd4"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M69 62 L505 171"
+                fill="none"
+                stroke="#426f87"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M69 171 L505 62"
+                fill="none"
+                stroke="#b85e3e"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M287 116 L287 181"
+                fill="none"
+                stroke="#607b8b"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-dasharray="4 5"
+              />
+              <circle
+                cx="287"
+                cy="116"
+                r="7"
+                fill="#fff"
+                stroke="#087e72"
+                stroke-width="3"
+              />
+              <text
+                x="74"
+                y="53"
+                fill="#426f87"
+                font-size="13"
+                font-weight="650"
+                text-anchor="start"
+              >
+                Pulse counting
+              </text>
+              <text
+                x="390"
+                y="53"
+                fill="#b85e3e"
+                font-size="13"
+                font-weight="650"
+                text-anchor="start"
+              >
+                Pulse duration
+              </text>
+              <text
+                x="285"
+                y="205"
+                fill="#087e72"
+                font-size="14"
+                font-weight="650"
+                text-anchor="middle"
+              >
+                Crossover
+              </text>
+              <text
+                x="522"
+                y="225"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="end"
+              >
+                Speed (log scale)
+              </text>
+              <text
+                x="27"
+                y="123"
+                fill="#526477"
+                font-size="12"
+                font-weight="500"
+                text-anchor="middle"
+              >
+                Error
+              </text>
+            </svg>
+          </figure>
+          <h3 id="title-speed-calculator">
+            Speed Measurement Error Calculator
+          </h3>
+          <p class="description">
+            Compare pulse-counting and timing errors when estimating spindle or
+            motor speed.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="features">Calculator</span
+          ><a
+            href="/teaching/mechatronics/speed-calculator.html"
+            aria-label="Open calculator: Speed Measurement Error Calculator"
+            >Open calculator</a
+          >
+        </div>
+      </article>
+    </div>
+  </section>
+  <p class="course-notes">
+    These are learning models. Read the notes in each simulator for the
+    assumptions and limits of its results. The card illustrations summarize the
+    main concepts; they are not screenshots of the tools.
+  </p>
+</div>
+<script src="/js/aems-tools.js" defer></script>

@@ -1,0 +1,13 @@
+---
+import Aems from "../../layouts/Aems.astro";
+import content from "../../content/aems/learning-tools.html?raw";
+---
+
+<Aems
+  title="Learning tools"
+  description="Explore the available mechatronics simulators and calculators. CNC training is coming soon."
+  panel="tools"
+  current="/aems/learning-tools/"
+>
+  <Fragment set:html={content} />
+</Aems>

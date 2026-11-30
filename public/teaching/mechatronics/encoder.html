@@ -13,14 +13,14 @@
   <header class="arms-site-header">
     <a
       class="arms-brand"
-      href="https://arms.engr.ucdavis.edu/"
-      aria-label="ARMS Laboratory home"
+      href="/aems/"
+      aria-label="AEMS home"
     >
       <img
-        src="../assets/arms-logo.svg"
-        alt="ARMS Laboratory"
-        width="1500"
-        height="806"
+        src="/images/aems/logo-12544d49836d.png"
+        alt="AEMS — Advanced Education for Manufacturing Systems"
+        width="600"
+        height="320"
       />
     </a>
     <button
@@ -32,25 +32,12 @@
     >
       Menu <span aria-hidden="true">+</span>
     </button>
-    <nav id="arms-main-nav" class="arms-main-nav" aria-label="Main navigation">
-      <a href="https://arms.engr.ucdavis.edu/">Home</a>
-      <a href="https://arms.engr.ucdavis.edu/research/">Research</a>
-      <a href="https://arms.engr.ucdavis.edu/members/">People</a>
-      <a href="https://arms.engr.ucdavis.edu/about/">About</a>
-      <a href="https://arms.engr.ucdavis.edu/publications/">Publications</a>
-      <a href="/teaching/" aria-current="location">Teaching</a>
-      <a href="https://arms.engr.ucdavis.edu/visit/">Contact &amp; Visit</a>
-      <a
-        class="arms-nav-join"
-        href="https://arms.engr.ucdavis.edu/open-positions/"
-        >Join ARMS</a
-      >
-    </nav>
+    <nav id="arms-main-nav" class="arms-main-nav" aria-label="AEMS navigation"><a href="/aems/">AEMS home</a><a href="/aems/concept/">Concept</a><a href="/aems/virtual-shop/">Virtual shop</a><a href="/aems/learning-tools/" aria-current="location">Learning tools</a><a href="/aems/development/">Development</a><a href="/">ARMS Laboratory</a></nav>
   </header>
 </div>
 <!-- ARMS HEADER END -->
 
-<main class="shell" id="teaching-content" tabindex="-1"><nav class="arms-course-trail" aria-label="Course navigation"><a href="/teaching/">Teaching</a><span aria-hidden="true">/</span><a href="simulators.html">All simulators</a><span aria-hidden="true">/</span><span aria-current="page">Encoder &amp; Speed Lab</span></nav>
+<main class="shell" id="teaching-content" tabindex="-1"><nav class="arms-course-trail" aria-label="Course navigation"><a href="/aems/learning-tools/">Learning tools</a><span aria-hidden="true">/</span><a href="/aems/mechatronics/">All simulators</a><span aria-hidden="true">/</span><span aria-current="page">Encoder &amp; Speed Lab</span></nav>
 <header><div><div class="eyebrow">EME154 · Interactive Lab</div><h1>Motion, counts, and measured speed.</h1><p>Follow the shaft through quadrature decoding, position sampling, and speed measurement.</p></div><nav class="related-links" aria-label="Related labs"><a href="sampling.html">Sampling lab</a><a href="speed-calculator.html">Speed calculator</a><a href="index.html">CPU lab</a></nav></header>
 <section class="lesson-box"><label for="demo">Choose an experiment </label><select id="demo"><option value="0">01 · Rotation → pulses → position</option><option value="1">02 · Counter rollover and sampling</option><option value="2">03 · The 80 ms sampling boundary</option><option value="3">04 · Two ways to measure speed</option><option value="4">Experiment with your own settings</option></select><h2 id="lesson-title"></h2><p id="lesson-text"></p></section>
 <div class="encoder-layout"><form id="settings" class="controls"><h2>Measurement settings</h2><label>Encoder cycles / revolution<input id="slits" type="number" min="1" max="65536" step="1" value="256" required></label>

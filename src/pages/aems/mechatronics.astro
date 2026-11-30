@@ -1,0 +1,14 @@
+---
+import Aems from "../../layouts/Aems.astro";
+import "../../styles/aems-mechatronics.css";
+import content from "../../content/aems/mechatronics.html?raw";
+---
+
+<Aems
+  title="Mechatronics for manufacturing"
+  description="Nine interactive mechatronics simulators and two companion calculators exploring mechanisms, sensing, control, and actuation."
+  panel="mecha"
+  current="/aems/learning-tools/"
+>
+  <Fragment set:html={content} />
+</Aems>

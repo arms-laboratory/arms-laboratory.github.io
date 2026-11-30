@@ -15,14 +15,14 @@
   <header class="arms-site-header">
     <a
       class="arms-brand"
-      href="https://arms.engr.ucdavis.edu/"
-      aria-label="ARMS Laboratory home"
+      href="/aems/"
+      aria-label="AEMS home"
     >
       <img
-        src="../assets/arms-logo.svg"
-        alt="ARMS Laboratory"
-        width="1500"
-        height="806"
+        src="/images/aems/logo-12544d49836d.png"
+        alt="AEMS — Advanced Education for Manufacturing Systems"
+        width="600"
+        height="320"
       />
     </a>
     <button
@@ -34,25 +34,12 @@
     >
       Menu <span aria-hidden="true">+</span>
     </button>
-    <nav id="arms-main-nav" class="arms-main-nav" aria-label="Main navigation">
-      <a href="https://arms.engr.ucdavis.edu/">Home</a>
-      <a href="https://arms.engr.ucdavis.edu/research/">Research</a>
-      <a href="https://arms.engr.ucdavis.edu/members/">People</a>
-      <a href="https://arms.engr.ucdavis.edu/about/">About</a>
-      <a href="https://arms.engr.ucdavis.edu/publications/">Publications</a>
-      <a href="/teaching/" aria-current="location">Teaching</a>
-      <a href="https://arms.engr.ucdavis.edu/visit/">Contact &amp; Visit</a>
-      <a
-        class="arms-nav-join"
-        href="https://arms.engr.ucdavis.edu/open-positions/"
-        >Join ARMS</a
-      >
-    </nav>
+    <nav id="arms-main-nav" class="arms-main-nav" aria-label="AEMS navigation"><a href="/aems/">AEMS home</a><a href="/aems/concept/">Concept</a><a href="/aems/virtual-shop/">Virtual shop</a><a href="/aems/learning-tools/" aria-current="location">Learning tools</a><a href="/aems/development/">Development</a><a href="/">ARMS Laboratory</a></nav>
   </header>
 </div>
 <!-- ARMS HEADER END -->
 
-<main class="shell" id="teaching-content" tabindex="-1"><nav class="arms-course-trail" aria-label="Course navigation"><a href="/teaching/">Teaching</a><span aria-hidden="true">/</span><a href="simulators.html">All simulators</a><span aria-hidden="true">/</span><span aria-current="page">Timer Interrupt Lab</span></nav>
+<main class="shell" id="teaching-content" tabindex="-1"><nav class="arms-course-trail" aria-label="Course navigation"><a href="/aems/learning-tools/">Learning tools</a><span aria-hidden="true">/</span><a href="/aems/mechatronics/">All simulators</a><span aria-hidden="true">/</span><span aria-current="page">Timer Interrupt Lab</span></nav>
 <header><div><div class="eyebrow">EME154 · Interactive Lab</div><h1>A timer event. A change of flow.</h1><p>Follow Timer1 from a compare match to an interrupt, then back to the main program.</p></div><nav class="related-links" aria-label="Related labs"><a href="timer.html">Timer lab</a><a href="timer-calculator.html">Timer calculator</a><a href="index.html">CPU lab</a></nav></header>
 <div class="presets"><button data-demo="lecture">01 · Timer compare example</button><button data-demo="disabled">02 · Why no interrupt?</button><button data-demo="long">03 · When the ISR takes too long</button></div>
 <div class="lab-layout"><aside><h2>Set the experiment</h2><p class="scope">Timer1 · CTC · 16 MHz CPU clock</p><form id="settings"><label>Prescaler<select id="divisor"><option>1</option><option selected>8</option><option>64</option><option>256</option><option>1024</option></select></label><label>OCR1A · counter TOP<input id="top" type="number" min="0" max="65535" value="12499" required></label><label>ISR body duration · CPU cycles<input id="duration" type="number" min="1" max="1600000" value="1600" required></label><button class="primary">Apply & reset</button><p id="error" role="alert"></p><p id="dirty" class="scope" hidden>Settings changed. Apply to start a fresh run.</p></form><p id="timing" class="scope"></p><hr><h2>Interrupt enables</h2><p class="scope">These controls act immediately. Pause to inspect each change.</p><label class="switch"><input id="global" type="checkbox" checked> SREG.I · global enable</label><label class="switch"><input id="mask" type="checkbox" checked> TIMSK1.OCIE1A</label><p class="scope">The I control is locked during ISR handling in this draft. Nested interrupts are outside its scope.</p><details><summary>Predict before stepping</summary><p id="question">If I = 0, will the timer stop or will only interrupt servicing stop?</p><button id="answer">Reveal explanation</button><p id="answer-text" hidden>The timer continues and the compare flag can become set. Both enable bits must be set before the CPU services it.</p></details></aside>

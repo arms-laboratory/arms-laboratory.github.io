@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import "../styles/refined.css";
+import "../styles/aems-launch.css";
 const { title, description, current = "" } = Astro.props;
 const nav = [
   ["/", "Home"],
@@ -8,7 +9,7 @@ const nav = [
   ["/members/", "People"],
   ["/about/", "About"],
   ["/publications/", "Publications"],
-  ["/teaching/", "Teaching"],
+  ["/aems/", "Education / AEMS"],
   ["/visit/", "Contact & Visit"],
 ];
 ---
@@ -32,7 +33,7 @@ const nav = [
       <span>University of California, Davis</span>
       <span>Mechanical and Aerospace Engineering</span>
     </div>
-    <header class="site-header">
+    <header class="site-header approved-arms-header">
       <a class="brand" href="/" aria-label="ARMS Laboratory home">
         <img
           src="/images/arms-logo.svg"
@@ -57,7 +58,7 @@ const nav = [
               current === href ||
               (href === "/members/" && current.startsWith("/members/")) ||
               (href === "/research/" && current.startsWith("/research/")) ||
-              (href === "/teaching/" && current.startsWith("/teaching/"))
+              (href === "/aems/" && current.startsWith("/aems/"))
                 ? "page"
                 : undefined
             }
@@ -65,13 +66,6 @@ const nav = [
             {label}
           </a>
         ))}
-        <a
-          class="nav-join"
-          href="/open-positions/"
-          aria-current={current === "/open-positions/" ? "page" : undefined}
-        >
-          Join ARMS <span aria-hidden="true">↗</span>
-        </a>
       </nav>
     </header>
     <main id="main">
@@ -93,7 +87,7 @@ const nav = [
         <a href="/members/">People</a>
         <a href="/about/">About ARMS</a>
         <a href="/publications/">Publications</a>
-        <a href="/teaching/">Teaching</a>
+        <a href="/aems/">Education / AEMS</a>
       </div>
       <div>
         <p class="footer-label">Connect</p>

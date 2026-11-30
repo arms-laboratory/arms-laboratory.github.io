@@ -54,6 +54,29 @@ and asset loading, navigation, the mobile menu, and the reference PDF. The ten
 calculation suites run in GitHub Actions before deployment. Generated Arduino
 sketches have structural tests; compilation and hardware validation are separate.
 
+## AEMS education pages
+
+AEMS lives at `/aems/`, with dedicated Concept, Virtual shop, Learning tools,
+Development, Student participation, and Mechatronics pages. The shared layout is
+`src/layouts/Aems.astro`; page content lives in `src/content/aems/`.
+Individual simulator and calculator addresses remain under
+`/teaching/mechatronics/`.
+
+The proposal address `/teaching/mechatronics/simulators.html` must remain a
+working forwarding page to `/aems/learning-tools/`. Preserve this address when
+adding CNC training. The mechatronics collection is at `/aems/mechatronics/`.
+
+Shop construction starts automatically on entry, plays once, and then shows
+the builder's typewriter dialogue over the floor. Sound is off until enabled.
+Reduced-motion visitors receive a still scene with Play and Talk controls.
+Assets are in `public/images/aems/`; playback is in `public/js/aems-shop.js`.
+The standalone simulator header template follows the same AEMS navigation.
+
+CNC training is marked Coming soon for this release. When it is ready, update
+the home, Learning tools, Development, and Virtual shop content together so
+status labels and destinations stay consistent. Keep the construction scene
+separate from the CNC training application.
+
 ## GitHub Pages deployment
 
 The public repository is `arms-laboratory/arms-laboratory.github.io`, owned by the `arms-laboratory` organization. GitHub Pages uses **GitHub Actions** as its publishing source. The website is served at https://arms.engr.ucdavis.edu.

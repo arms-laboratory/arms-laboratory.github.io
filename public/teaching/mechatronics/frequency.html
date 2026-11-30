@@ -13,14 +13,14 @@
   <header class="arms-site-header">
     <a
       class="arms-brand"
-      href="https://arms.engr.ucdavis.edu/"
-      aria-label="ARMS Laboratory home"
+      href="/aems/"
+      aria-label="AEMS home"
     >
       <img
-        src="../assets/arms-logo.svg"
-        alt="ARMS Laboratory"
-        width="1500"
-        height="806"
+        src="/images/aems/logo-12544d49836d.png"
+        alt="AEMS — Advanced Education for Manufacturing Systems"
+        width="600"
+        height="320"
       />
     </a>
     <button
@@ -32,25 +32,12 @@
     >
       Menu <span aria-hidden="true">+</span>
     </button>
-    <nav id="arms-main-nav" class="arms-main-nav" aria-label="Main navigation">
-      <a href="https://arms.engr.ucdavis.edu/">Home</a>
-      <a href="https://arms.engr.ucdavis.edu/research/">Research</a>
-      <a href="https://arms.engr.ucdavis.edu/members/">People</a>
-      <a href="https://arms.engr.ucdavis.edu/about/">About</a>
-      <a href="https://arms.engr.ucdavis.edu/publications/">Publications</a>
-      <a href="/teaching/" aria-current="location">Teaching</a>
-      <a href="https://arms.engr.ucdavis.edu/visit/">Contact &amp; Visit</a>
-      <a
-        class="arms-nav-join"
-        href="https://arms.engr.ucdavis.edu/open-positions/"
-        >Join ARMS</a
-      >
-    </nav>
+    <nav id="arms-main-nav" class="arms-main-nav" aria-label="AEMS navigation"><a href="/aems/">AEMS home</a><a href="/aems/concept/">Concept</a><a href="/aems/virtual-shop/">Virtual shop</a><a href="/aems/learning-tools/" aria-current="location">Learning tools</a><a href="/aems/development/">Development</a><a href="/">ARMS Laboratory</a></nav>
   </header>
 </div>
 <!-- ARMS HEADER END -->
 
-<main class="shell" id="teaching-content" tabindex="-1"><nav class="arms-course-trail" aria-label="Course navigation"><a href="/teaching/">Teaching</a><span aria-hidden="true">/</span><a href="simulators.html">All simulators</a><span aria-hidden="true">/</span><span aria-current="page">Frequency Response Lab</span></nav>
+<main class="shell" id="teaching-content" tabindex="-1"><nav class="arms-course-trail" aria-label="Course navigation"><a href="/aems/learning-tools/">Learning tools</a><span aria-hidden="true">/</span><a href="/aems/mechatronics/">All simulators</a><span aria-hidden="true">/</span><span aria-current="page">Frequency Response Lab</span></nav>
 <header><div><div class="eyebrow">EME154 · Interactive Lab</div><h1>From frequency to motion.</h1><p>Connect a point on the Bode plot to the amplitude and phase of the output.</p></div><nav class="related-links" aria-label="Related labs"><a href="position.html">Position control</a><a href="sampling.html">Sampling lab</a></nav></header>
 <div class="freq-layout"><aside><form id="settings"><h2>System & excitation</h2><label>System case<select id="system"></select></label><label>Input frequency, f (Hz)<input id="f" type="number" min="0.001" max="10000" step="any" value="1" required></label><label>Explore frequency (log scale)<input id="frequency-slider" type="range" min="-3" max="4" step="0.005" value="0"></label><label>Input amplitude, A (mm)<input id="A" type="number" min="0.001" max="100" step="any" value="1" required></label><label>Controller gain, K (s⁻¹)<input id="K" type="number" min="0.000001" max="2000000" step="any" value="10" required></label><label>Mass, m (kg)<input id="m" type="number" min="0.01" max="100" step="any" value="1" required></label><label>Spring stiffness, k (N/m)<input id="k" type="number" min="1" max="1000000" step="any" value="10000" required></label><label>Damping, c (N·s/m)<input id="c" type="number" min="0.01" max="10000" step="any" value="20" required></label><div class="buttons"><button class="primary" type="submit">Apply parameters</button><button id="reset" type="button">Defaults</button><button id="resonance-demo" type="button">Resonance demo</button></div><p id="dirty" role="status"></p></form><p class="scope">Defaults represent a small compliant motion stage. They are teaching values, not measured equipment data.</p><div id="mechanical-info"></div></aside>
 <section class="freq-main"><div class="model"><h2 id="case-title"></h2><p id="flow"></p><p id="formula" class="mono"></p><p id="case-note"></p></div>
