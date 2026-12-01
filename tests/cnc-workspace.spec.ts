@@ -2,6 +2,33 @@ import { test, expect } from "@playwright/test";
 
 const url = "/aems/cnc-training/machine-operation.html";
 
+test("normal computer training keeps guidance on the left of the workspace", async ({
+  page,
+}, info) => {
+  await page.goto(url);
+  for (const width of info.project.name === "desktop"
+    ? [1440, 1920, 2560]
+    : [1024]) {
+    await page.setViewportSize({ width, height: 1000 });
+    const boxes = await page.evaluate(() => {
+      const r = (s: string) =>
+        document.querySelector(s)!.getBoundingClientRect();
+      return {
+        guide: r(".training-setup").left,
+        workspace: r("#training-workspace").left,
+        controller: r("#training-controller").left,
+        guideTop: r(".training-setup").top,
+        workspaceTop: r("#training-workspace").top,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+    expect(boxes.guide).toBeLessThan(boxes.workspace);
+    expect(Math.abs(boxes.guideTop - boxes.workspaceTop)).toBeLessThan(1);
+    if (width > 1250) expect(boxes.workspace).toBeLessThan(boxes.controller);
+    expect(boxes.overflow).toBe(false);
+  }
+});
+
 test("help opens only from its icon, with a delay and accessible dismissal", async ({
   page,
 }) => {

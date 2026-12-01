@@ -186,3 +186,29 @@ body.training-focus>.aems-header,body.training-focus>.aems-affiliation-bar,body.
 @media(max-width:560px){.lab .help-trigger{width:34px;min-width:34px;height:34px;min-height:34px}}
 
 .lab .control-card .jog-step label,.lab .control-card .jog-axis span{color:#465969}
+
+/* Normal desktop training retains the original left-hand guidance structure. */
+.lab:not(.focused) .lab-main,.lab.focused .lab-main{max-width:1920px!important}
+.lab:not(.focused) .lab-columns{grid-template-columns:minmax(240px,280px) minmax(0,1fr)}
+.lab:not(.focused) .training-setup{grid-column:1;grid-row:1;align-self:start}
+.lab:not(.focused) .training-setup .lab-left{grid-template-columns:1fr;padding:12px;gap:14px}
+.lab:not(.focused) .training-operation{display:grid;grid-template-columns:minmax(0,1fr) minmax(520px,1.1fr);gap:16px;align-items:start;grid-column:2;grid-row:1;min-width:0}
+.lab:not(.focused) .training-operation>.view-card{grid-column:1;grid-row:1}
+.lab:not(.focused) .training-operation>.machine-access-card{grid-column:1;grid-row:2}
+.lab:not(.focused) .training-operation>.lab-right{grid-column:2;grid-row:1/3}
+.lab:not(.focused) .training-lessons{grid-column:1/-1;grid-row:2}
+.lab.focused .training-operation{display:contents}
+.lab.focused .guidance-link{display:none}
+@media(max-width:1250px){
+ .lab:not(.focused) .lab-columns{grid-template-columns:230px minmax(0,1fr)}
+ .lab:not(.focused) .training-operation{grid-template-columns:minmax(0,1fr)}
+ .lab:not(.focused) .training-operation>.view-card{grid-column:1;grid-row:1}
+ .lab:not(.focused) .training-operation>.machine-access-card{grid-column:1;grid-row:2}
+ .lab:not(.focused) .training-operation>.lab-right{grid-column:1;grid-row:3}
+}
+@media(max-width:850px){
+ .lab:not(.focused) .lab-columns{grid-template-columns:minmax(0,1fr)}
+ .lab:not(.focused) .training-setup{grid-column:1;grid-row:1}
+ .lab:not(.focused) .training-operation{grid-column:1;grid-row:2}
+ .lab:not(.focused) .training-lessons{grid-column:1;grid-row:3}
+}
