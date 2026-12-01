@@ -225,7 +225,7 @@ test("ARMS header and hero share the content gutters at every width", async ({
       `image at ${width}px`,
     ).toBeLessThan(1);
     expect(layout.overflow).toBe(false);
-    if (width > 850) {
+    if (width > 900) {
       expect(layout.contentWidth).toBeLessThanOrEqual(1281);
       expect(layout.imageWidth).toBeLessThan(650);
     }
@@ -548,4 +548,46 @@ test("legacy agentic address points to cognitive research", async ({
   const response = await request.get("/research/agentic-manufacturing/");
   expect(response.status()).toBe(200);
   expect(await response.text()).toContain("/research/cognitive-manufacturing/");
+});
+
+test("home hero images stack below text on mobile and sit beside it on desktop", async ({
+  page,
+}, info) => {
+  for (const route of ["/", "/aems/"]) {
+    await page.goto(route);
+    const hero = page.locator(route === "/" ? ".approved-arms-hero" : ".hero");
+    for (const width of [320, 390, 768, 900, 901, 1440]) {
+      await page.setViewportSize({ width, height: 1000 });
+      const layout = await hero.evaluate((el) => {
+        const text = el.children[0].getBoundingClientRect();
+        const media = el.children[1].getBoundingClientRect();
+        return {
+          textBottom: text.bottom,
+          textRight: text.right,
+          mediaTop: media.top,
+          mediaLeft: media.left,
+          mediaWidth: media.width,
+          contentWidth:
+            el.clientWidth -
+            parseFloat(getComputedStyle(el).paddingLeft) -
+            parseFloat(getComputedStyle(el).paddingRight),
+          overflow: document.documentElement.scrollWidth > innerWidth,
+        };
+      });
+      if (width <= 900) {
+        expect(layout.mediaTop).toBeGreaterThanOrEqual(layout.textBottom);
+        if (route === "/")
+          expect(
+            Math.abs(layout.mediaWidth - layout.contentWidth),
+          ).toBeLessThan(1);
+      } else {
+        expect(layout.mediaLeft).toBeGreaterThanOrEqual(layout.textRight);
+      }
+      expect(layout.overflow).toBe(false);
+      if (route === "/" && width === 390 && info.project.name === "phone")
+        await hero.screenshot({
+          path: info.outputPath("arms-mobile-hero.png"),
+        });
+    }
+  }
 });
