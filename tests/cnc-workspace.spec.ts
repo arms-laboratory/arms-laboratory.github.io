@@ -7,7 +7,7 @@ test("normal computer training keeps guidance on the left of the workspace", asy
 }, info) => {
   await page.goto(url);
   for (const width of info.project.name === "desktop"
-    ? [1440, 1920, 2560]
+    ? [1280, 1440, 1920, 2560]
     : [1024]) {
     await page.setViewportSize({ width, height: 1000 });
     const boxes = await page.evaluate(() => {
@@ -18,13 +18,44 @@ test("normal computer training keeps guidance on the left of the workspace", asy
         workspace: r("#training-workspace").left,
         controller: r("#training-controller").left,
         guideTop: r(".training-setup").top,
+        controllerTop: r("#training-controller").top,
+        controllerRight: r("#training-controller").right,
+        rowBottom: Math.max(
+          r("#training-controller").bottom,
+          r("#training-workspace").bottom,
+        ),
+        accessLeft: r("#training-access").left,
+        accessRight: r("#training-access").right,
+        accessTop: r("#training-access").top,
+        accessBottom: r("#training-access").bottom,
+        lessonsLeft: r(".training-lessons").left,
+        lessonsTop: r(".training-lessons").top,
+        mainWidth: r(".lab-main").width,
         workspaceTop: r("#training-workspace").top,
         overflow: document.documentElement.scrollWidth > innerWidth,
       };
     });
     expect(boxes.guide).toBeLessThan(boxes.workspace);
     expect(Math.abs(boxes.guideTop - boxes.workspaceTop)).toBeLessThan(1);
-    if (width > 1250) expect(boxes.workspace).toBeLessThan(boxes.controller);
+    if (width >= 1200) {
+      expect(boxes.workspace).toBeLessThan(boxes.controller);
+      expect(Math.abs(boxes.workspaceTop - boxes.controllerTop)).toBeLessThan(
+        1,
+      );
+      expect(Math.abs(boxes.accessLeft - boxes.workspace)).toBeLessThan(1);
+      expect(Math.abs(boxes.accessRight - boxes.controllerRight)).toBeLessThan(
+        1,
+      );
+    }
+    expect(boxes.accessTop - boxes.rowBottom).toBeCloseTo(16, 0);
+    expect(boxes.lessonsTop - boxes.accessBottom).toBeCloseTo(16, 0);
+    expect(Math.abs(boxes.lessonsLeft - boxes.workspace)).toBeLessThan(1);
+    expect(boxes.mainWidth).toBe(width);
+    if (width === 1920)
+      await page.screenshot({
+        path: info.outputPath("normal-layout.png"),
+        fullPage: true,
+      });
     expect(boxes.overflow).toBe(false);
   }
 });
@@ -68,7 +99,8 @@ test("information disclosures preserve the scroll position", async ({
   await page.goto(url);
   const section = page.locator(".training-spatial");
   const summary = section.locator(":scope > summary");
-  await expect(section).toHaveAttribute("open", "");
+  await expect(section).not.toHaveAttribute("open");
+  await summary.click();
   await summary.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => scrollY);
   const top = (await summary.boundingBox())!.y;
@@ -89,6 +121,7 @@ test("focused operation retains references and an unclipped display at all width
   page,
 }, info) => {
   await page.goto(url);
+  await page.locator(".training-spatial > summary").click();
   await page.locator("#focus-toggle").click();
   await expect(page.locator("#cnc-lab")).toHaveClass(/focused/);
   await expect(page.locator(".training-setup")).toBeHidden();
@@ -99,7 +132,7 @@ test("focused operation retains references and an unclipped display at all width
   await expect(page.locator("#manual-probe-z")).toBeVisible();
   await expect(page.locator("#mdi-status")).toBeHidden();
   for (const width of info.project.name === "desktop"
-    ? [1024, 1440, 1920]
+    ? [1024, 1440, 1920, 2560]
     : [320, 390, 768]) {
     await page.setViewportSize({ width, height: 1000 });
     expect(
@@ -107,6 +140,39 @@ test("focused operation retains references and an unclipped display at all width
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
+    if (width >= 960) {
+      const panels = await page.evaluate(() => {
+        const box = (s: string) =>
+          document.querySelector(s)!.getBoundingClientRect();
+        const view = box("#training-workspace"),
+          control = box("#training-controller"),
+          access = box("#training-access");
+        return {
+          viewTop: view.top,
+          controlTop: control.top,
+          viewLeft: view.left,
+          controlLeft: control.left,
+          controlRight: control.right,
+          accessLeft: access.left,
+          accessRight: access.right,
+          gap: access.top - Math.max(view.bottom, control.bottom),
+          width: box(".training-operation").width,
+        };
+      });
+      expect(Math.abs(panels.viewTop - panels.controlTop)).toBeLessThan(1);
+      expect(panels.controlLeft).toBeGreaterThan(panels.viewLeft);
+      expect(Math.abs(panels.accessLeft - panels.viewLeft)).toBeLessThan(1);
+      expect(Math.abs(panels.accessRight - panels.controlRight)).toBeLessThan(
+        1,
+      );
+      expect(panels.gap).toBeCloseTo(16, 0);
+      expect(panels.width).toBe(width - 48);
+      if (width === 1920)
+        await page.screenshot({
+          path: info.outputPath("focused-layout.png"),
+          fullPage: true,
+        });
+    }
     const display = await page.locator(".screen-frame").evaluate((el) => ({
       overflow: getComputedStyle(el).overflowY,
       top: el.getBoundingClientRect().top,
