@@ -244,7 +244,8 @@ body {
   .site-header[data-menu-open="false"] #main-nav {
     display: none;
   }
-  .site .hero {
+  .site .hero,
+  .approved-arms-hero {
     grid-template-columns: 1fr;
   }
   .screen.cnc-preview {
