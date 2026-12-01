@@ -78,7 +78,7 @@
   }
 }
 .approved-arms-header {
-  padding: 20px 42px;
+  padding: 20px var(--gutter);
   gap: 24px;
   justify-content: space-between;
 }
@@ -109,7 +109,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
   gap: 42px;
   align-items: center;
-  padding: 60px 48px;
+  padding: 60px var(--gutter);
   border-top: 0;
 }
 .approved-arms-hero h1 {
@@ -194,7 +194,7 @@
 @media (max-width: 850px) {
   .approved-arms-hero {
     grid-template-columns: 1fr;
-    padding: 32px 24px;
+    padding: 32px var(--gutter);
     gap: 30px;
   }
   .approved-arms-hero h1 {
@@ -206,7 +206,7 @@
 }
 @media (max-width: 760px) {
   .approved-arms-header {
-    padding: 18px 24px;
+    padding: 18px var(--gutter);
   }
   .approved-arms-header #main-nav {
     justify-content: flex-start;
