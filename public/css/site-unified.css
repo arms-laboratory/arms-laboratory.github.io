@@ -311,6 +311,80 @@ body:has(> .aems-header) > main#main-content {
   margin-inline: auto;
   padding-inline: 24px;
 }
+.site .construction {
+  padding: 12px var(--gutter);
+  align-items: center;
+  gap: 12px 24px;
+}
+.construction-message {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  min-width: 0;
+}
+.site .construction > a {
+  flex: none;
+  margin-left: auto;
+}
+.site .screen.cnc-preview {
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  padding: 14px;
+  align-self: center;
+}
+.site .cnc-preview .screen-bar {
+  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.site .cnc-preview figcaption {
+  font-size: 13px;
+}
+#panel-vision .concept-watermark {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 40px;
+  padding: 56px var(--gutter);
+  min-height: 440px;
+}
+#panel-vision .concept-watermark::after {
+  inset: 50% var(--gutter) auto auto;
+  width: min(44%, 480px);
+  height: 340px;
+  transform: translateY(-50%);
+  opacity: 0.3;
+}
+@media (max-width: 900px) {
+  #panel-vision .concept-watermark {
+    display: block;
+    padding: 40px var(--gutter);
+    min-height: 0;
+  }
+  #panel-vision .concept-watermark::after {
+    inset: auto var(--gutter) 24px auto;
+    width: min(45%, 280px);
+    height: 220px;
+    transform: none;
+    opacity: 0.18;
+  }
+}
+@media (max-width: 600px) {
+  .site .construction {
+    gap: 8px;
+  }
+  .site .construction > a {
+    margin-left: 0;
+  }
+  .construction-message {
+    flex-basis: 100%;
+  }
+  .site .screen.cnc-preview {
+    justify-self: start;
+  }
+}
 @media (max-width: 600px) {
   body:has(> .aems-header) > main#main-content {
     padding-inline: 20px;

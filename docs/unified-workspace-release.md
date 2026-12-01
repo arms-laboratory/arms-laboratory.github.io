@@ -18,7 +18,10 @@ controller. ARMS/AEMS retain their paired catchphrases, navigation and identitie
 ## Operating workspace
 
 - The 3D workspace, machine access and compact controller are the main operating
-  areas. Top/side views and information sections use native disclosures, expanded
+  areas. Normal computer training uses a bounded 1920 px workspace, with guidance
+  on the left, the workspace and machine access in the center, and the controller
+  on the right. This interactive work area is intentionally wider than regular
+  website pages. Top/side views and information sections use native disclosures, expanded
   by default in normal view. No disclosure handler changes scroll position.
 - Focused view hides lessons, retains operating controls and measured readings,
   and displays the T03 calibrated length (85 mm), contact-ball diameter (3 mm),

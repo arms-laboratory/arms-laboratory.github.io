@@ -234,3 +234,52 @@ test("AEMS pages fit narrow phones and intermediate widths", async ({
     }
   }
 });
+
+test("AEMS status content and artwork stay inside the shared gutters", async ({
+  page,
+}, info) => {
+  for (const width of info.project.name === "desktop"
+    ? [1024, 1920, 3440]
+    : [320, 390, 768]) {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("/aems/");
+    const home = await page.evaluate(() => {
+      const rect = (s: string) =>
+        document.querySelector(s)!.getBoundingClientRect();
+      return {
+        logo: rect(".site-header .brand").left,
+        notice: rect(".construction-message").left,
+        hero: rect(".hero > div").left,
+        figure: rect(".cnc-preview").width,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+    expect(Math.abs(home.logo - home.notice)).toBeLessThan(1);
+    expect(Math.abs(home.hero - home.notice)).toBeLessThan(1);
+    expect(home.figure).toBeLessThanOrEqual(480);
+    expect(home.overflow).toBe(false);
+    await page.goto("/aems/concept/");
+    const concept = await page.evaluate(() => {
+      const section = document.querySelector(".concept-watermark")!;
+      const artwork = getComputedStyle(section, "::after");
+      const logo = document
+        .querySelector(".site-header .brand")!
+        .getBoundingClientRect();
+      return {
+        right: parseFloat(artwork.right),
+        width: parseFloat(artwork.width),
+        height: parseFloat(artwork.height),
+        gutter: logo.left,
+        opacity: parseFloat(artwork.opacity),
+        image: artwork.backgroundImage,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+    expect(Math.abs(concept.right - concept.gutter)).toBeLessThan(1);
+    expect(concept.width).toBeLessThanOrEqual(480);
+    expect(concept.height).toBeLessThanOrEqual(340);
+    expect(concept.opacity).toBeGreaterThanOrEqual(0.16);
+    expect(concept.image).toContain("concept-machine-");
+    expect(concept.overflow).toBe(false);
+  }
+});
