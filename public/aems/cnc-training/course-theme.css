@@ -1,0 +1,115 @@
+/* AEMS visual system for the standalone CNC learning tools.
+   Global navigation mirrors the AEMS site; lesson diagrams retain their own data colors. */
+:root{color-scheme:light;--navy:#172c43;--navy2:#07508b;--ink:#172c43;--muted:#526170;--line:#ccd3d8;--paper:#f8f8f4;--cream:#f8f8f4;--white:#fff;--teal:#07508b;--blue:#07508b;--rust:#bc3b20;--red:#bc3b20;--gold:#bb9243}
+html{scroll-behavior:smooth}
+body,body.landing{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+:where(a,button,input,textarea,select,summary):focus-visible{outline:3px solid #bd512f;outline-offset:3px}
+.aems-skip{position:absolute;top:-100px;left:16px;z-index:100;background:#fff;color:var(--ink);padding:12px 18px}
+.aems-skip:focus{top:16px}
+.aems-affiliation-bar{max-width:1260px;margin:0 auto;background:var(--ink);color:#e7ebef;display:flex;justify-content:space-between;gap:16px;padding:8px 42px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.aems-header{max-width:1260px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 42px;border-bottom:1px solid var(--line)}
+.aems-brand{display:flex;align-items:center;gap:18px;flex-shrink:0;text-decoration:none;color:var(--ink)}
+.aems-brand img{display:block;object-fit:contain;width:156px;height:auto}
+.aems-brand span{border-left:1px solid var(--line);padding-left:18px;color:var(--muted);font-size:14px;line-height:1.5;white-space:nowrap}
+.aems-global-nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:18px;font-size:14px}
+.aems-global-nav a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:40px;padding:7px 0;white-space:nowrap}
+.aems-global-nav a:hover{text-decoration:underline}
+.aems-global-nav a[aria-current]{font-weight:600;border-bottom:2px solid var(--red)}
+.aems-global-nav .aems-back{color:var(--blue);border-left:1px solid var(--line);padding-left:20px}
+.aems-menu{display:none;border:0;background:transparent;color:var(--ink);min-height:44px;padding:9px 0;font-size:14px;cursor:pointer}
+.aems-breadcrumb,body.landing .breadcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:11px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px;padding:18px 0;margin:0 0 26px}
+.aems-breadcrumb a,body.landing .breadcrumb a{color:#45647a;text-decoration:none}
+.aems-breadcrumb a:hover,body.landing .breadcrumb a:hover{text-decoration:underline}
+.aems-breadcrumb strong{color:var(--ink);font-weight:600}
+.aems-site-footer{max-width:1260px;margin:0 auto;border-top:1px solid var(--line);padding:30px 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:24px;line-height:1.6}
+.aems-site-footer strong{color:var(--ink);font-weight:600}
+.aems-site-footer nav{display:flex;align-items:start;flex-wrap:wrap;gap:16px}
+.aems-site-footer a{color:var(--blue)}
+/* Local navigation identifies the three-part CNC course inside Learning tools. */
+.site-header,body.landing .site-header{max-width:1260px;margin:0 auto;background:#edf2f5;color:var(--ink);border:0;border-bottom:1px solid var(--line);box-shadow:none;padding:12px 42px;display:flex;align-items:center;justify-content:space-between;gap:14px 24px}
+.site-header .brand,body.landing .site-header .brand{color:var(--ink);text-decoration:none;min-width:0}
+.site-header .brand-mark{display:none}
+.site-header .brand small,body.landing .site-header .brand small{display:block;color:var(--blue);font-size:11px;line-height:1.3;letter-spacing:.12em;font-weight:700}
+.site-header .brand strong,body.landing .site-header .brand strong{display:block;color:var(--ink);font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.site-header .site-nav,body.landing .site-header .site-nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px;font-size:13px}
+.site-header .site-nav a,body.landing .site-header .site-nav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--ink);font-size:13px;font-weight:500;text-decoration:none;white-space:nowrap}
+.site-header .site-nav a:hover,body.landing .site-header .site-nav a:hover{text-decoration:underline;background:transparent}
+.site-header .site-nav a[aria-current],body.landing .site-header .site-nav a[aria-current]{background:transparent;color:var(--ink);font-weight:700;border-bottom-color:var(--red)}
+/* Lesson page typography and surfaces. */
+main{max-width:1260px}
+.hero{background:transparent;color:var(--ink);margin:0 0 28px;padding:0;overflow:visible}
+.hero:after{display:none}
+.hero .eyebrow,.lab .lab-hero .eyebrow,body.landing .eyebrow{color:var(--blue);font-size:12px;letter-spacing:.14em}
+.hero h1,.lab .lab-hero h1{color:var(--ink);font-size:clamp(38px,4vw,54px);font-weight:600;line-height:1.12;letter-spacing:-.045em}
+.hero p,.lab .lab-hero p{color:var(--muted);line-height:1.65;font-size:16px}
+.hero-card{align-self:center;background:#edf2f5;border:1px solid var(--line);border-radius:0;color:var(--ink);padding:18px 20px}
+.hero-card b{color:var(--blue)}
+.hero-card .progress{background:#d4dfe5}
+.hero-card .progress i{background:var(--red)}
+.section-heading{border-top:1px solid var(--line);padding-top:28px}
+.section-heading small,.card-head .index,.lab .section-index{color:var(--blue)}
+.section-heading h2{font-size:clamp(26px,2.5vw,34px);font-weight:600}
+.card,.question,.intro-grid .mini{border-color:var(--line);border-radius:0;box-shadow:none}
+.card{overflow:hidden}
+.card-head{background:#fff;border-bottom-color:var(--line)}
+.card-head h3,.question legend{color:var(--ink)}
+.button,.motion-controls button,.button-ghost{border-radius:0}
+.button,.motion-controls button:not(.secondary){background:var(--ink);border-color:var(--ink)}
+.button:hover:not(:disabled),.motion-controls button:hover:not(:disabled){filter:brightness(1.1)}
+.tag{background:#edf2f5;border-color:#c6d7e2;color:var(--blue)}
+.course-path{background:#edf2f5;border-left-color:var(--blue);color:var(--ink)}
+.footer{max-width:1260px;margin:0 auto;border-top:1px solid var(--line);color:var(--muted)}
+/* Three-training overview follows the AEMS learning-tools directory. */
+body.landing main{max-width:1260px}
+body.landing .intro{padding:10px 0 40px;max-width:900px}
+body.landing .intro h1{font-size:clamp(40px,4.5vw,58px);font-weight:600;letter-spacing:-.045em;color:var(--ink)}
+body.landing .intro .lead{color:var(--muted)}
+body.landing .training-card{border-radius:0;border-color:var(--line);box-shadow:none}
+body.landing .training-card:hover{border-color:#97adba;box-shadow:0 6px 18px #172c4312}
+body.landing .card-graphic{background:#edf2f5;border-color:#d5e0e6;border-radius:0}
+body.landing .step,body.landing .card-footer b,body.landing .sequence-note{color:var(--blue)}
+body.landing .site-footer{max-width:1260px;border-top:0;padding-top:0}
+/* The operation simulator remains a tool workspace within the AEMS frame. */
+.lab{--navy:#172c43;--navy2:#07508b;--ink:#172c43;--muted:#526170;--line:#ccd3d8;--paper:#f8f8f4;--gold:#bb9243;background:var(--paper);font-family:"Segoe UI",Arial,sans-serif}
+.lab .lab-header{max-width:1260px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 18px;padding:12px 42px;background:#edf2f5;color:var(--ink);border:0;border-bottom:1px solid var(--line)}
+.lab .lab-mark{display:none}
+.lab .lab-brand{color:var(--ink)}
+.lab .lab-brand small{color:var(--blue);font-size:11px;letter-spacing:.12em}
+.lab .lab-brand strong{color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.02em}
+.lab .lab-header-right{margin-left:auto}
+.lab .lab-edition,.lab .lab-profile{background:#fff;border:1px solid var(--line);border-radius:0;color:var(--blue)}
+.lab .lesson-nav{order:3;margin-left:0;gap:4px 18px}
+.lab .lesson-nav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--ink);font-size:13px;font-weight:500;text-decoration:none}
+.lab .lesson-nav a:hover{text-decoration:underline;background:transparent}
+.lab .lesson-nav a[aria-current]{background:transparent;color:var(--ink);border-bottom-color:var(--red);font-weight:700}
+.lab .header-actions{order:4;margin-left:auto}
+.lab .header-actions .calculator-toggle,.lab .header-actions .sound-toggle,.lab .header-actions .focus-toggle{background:#fff;border:1px solid var(--line);border-radius:0;color:var(--blue);font-size:12px}
+.lab .header-actions :is(.calculator-toggle,.sound-toggle,.focus-toggle):hover{background:#e5edf2}
+.lab .lab-main{max-width:1600px;padding-top:0}
+.lab .lab-hero{margin-top:0}
+.lab .card{border-color:var(--line);border-radius:0;box-shadow:none}
+.lab .progress-track i{background:var(--red)}
+@media(max-width:1050px){.aems-header{flex-wrap:wrap}.aems-global-nav{justify-content:flex-start}.site-header,.lab .lab-header{flex-wrap:wrap}}
+@media(max-width:850px){.aems-affiliation-bar{padding:8px 24px}.aems-affiliation-bar span:last-child{display:none}.aems-header{padding:18px 24px;flex-wrap:wrap}.aems-menu{display:block;margin-left:auto}.aems-global-nav{border-top:1px solid var(--line);width:100%;padding-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:0 20px}.aems-header[data-menu-open=false] .aems-global-nav{display:none}.aems-global-nav .aems-back{border-left:0;padding-left:0}.site-header,body.landing .site-header,.lab .lab-header{padding:12px 24px}.aems-site-footer{padding:26px 24px;flex-direction:column}}
+@media(max-width:650px){.aems-brand{gap:12px}.aems-brand img{width:124px}.aems-brand span{padding-left:12px;font-size:12px}.hero{grid-template-columns:1fr}.hero h1,.lab .lab-hero h1{font-size:38px}.site-header .site-nav,body.landing .site-header .site-nav,.lab .lesson-nav{width:100%;gap:0 14px}.site-header .site-nav a,body.landing .site-header .site-nav a,.lab .lesson-nav a{font-size:12px}.lab .lab-header-right{display:none}.lab .header-actions{margin-left:0}.lab .lab-main{padding-top:0}}
+@media(max-width:400px){.aems-brand img{width:88px}.aems-brand span{font-size:11px}.aems-global-nav{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+/* Readable lesson controls and a consistent restrained AEMS frame. */
+body { font-size:16px; }
+main,body.landing main { padding-left:24px; padding-right:24px; }
+.aems-brand span,.site-header .site-nav a,body.landing .site-header .site-nav a,.lab .lesson-nav a { font-size:14px; }
+.lab .micro,.lab .measurement-steps,.lab .demo-card p,.lab .guide-card summary,.lab .guide-card details p,.lab .questions label,.lab .questions legend,.lab .quiz-feedback { font-size:14px; line-height:1.55; }
+.lab .lab-header,.lab .aems-header,.aems-header,.aems-site-footer { box-sizing:border-box; }
+button,input,select,textarea { max-width:100%; }
+.site-header,.lab .lab-header,.aems-header { min-width:0; }
+.lab .lab-main { width:100%; box-sizing:border-box; }
+@media(max-width:650px){.aems-header{padding:18px 20px}.aems-brand{flex-wrap:wrap;gap:8px}.aems-brand span{font-size:12px}.aems-brand img{width:98px}.site-header .site-nav a,body.landing .site-header .site-nav a,.lab .lesson-nav a{font-size:14px}.lab .lab-hero h1,.hero h1{font-size:clamp(30px,8vw,38px)}.lab .header-actions{flex-wrap:wrap}.lab .aems-site-footer{padding:24px 20px}}
+/* Reviewed contrast and keyboard access for lesson annotations. */
+.demo-readouts>div>span { color:#465969; font-size:14px; }
+.lab .job-heading small,.lab #lesson-tip-text,.lab .view-legend,.lab .spatial-copy>small,.lab .manual-note,.lab .field-label,.lab .magazine-pocket>span,.lab .lab-footer { color:#465969; font-size:14px; line-height:1.5; }
+.lab .badge { color:#765216; font-size:14px; }
+.lab .badge.good { color:#145b43; }
+.lab .badge.bad { color:#963a32; }
+.lab .view-legend { flex-wrap:wrap; }
+[tabindex="0"]:focus-visible { outline:3px solid #bc3b20;outline-offset:3px; }
+.lab .manual-measure-box>.manual-note { color:#465969; font-size:14px; }

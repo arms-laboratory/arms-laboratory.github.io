@@ -24,21 +24,36 @@
       >
     </div>
   </div>
-  <figure class="screen">
+  <figure class="screen cnc-preview">
     <div class="screen-bar">
       <strong>INSIDE THE VIRTUAL SHOP</strong
-      ><span class="status">CNC training · Coming soon</span>
+      ><span class="status live">CNC training · Available</span>
     </div>
-    <img
-      src="/images/aems/figure-7397662449bd.png"
-      alt="CNC training workspace with a job plan, virtual machine workspace, controller and operation panel"
-      width="1983"
-      height="1699"
-      decoding="async"
-    />
+    <object
+      id="cnc-preview"
+      type="image/svg+xml"
+      data="/images/aems/aems-cnc-training-preview.svg"
+      width="960"
+      height="676"
+      role="img"
+      aria-label="Illustrated preview of the CNC practice job: plan, verify, mill a groove, drill a hole, and inspect."
+      tabindex="-1"
+    >
+      <p>CNC practice job: plan, verify, machine, and inspect.</p>
+    </object>
+    <div class="preview-controls">
+      <button
+        id="cnc-preview-toggle"
+        type="button"
+        aria-pressed="false"
+        disabled
+      >
+        Pause preview</button
+      ><a class="text-link" href="/aems/cnc-training/">Explore CNC training</a>
+    </div>
     <figcaption>
-      CNC training is coming soon. A first step toward the virtual shop.<br />Shared
-      physics and measurement-based validation are planned.
+      Illustrated preview of the practice job, not a recording. Shared physics
+      and measurement-based validation are planned.
     </figcaption>
   </figure>
 </section>
@@ -149,21 +164,19 @@
         </svg>
       </div>
       <div>
-        <span class="status">Coming soon</span>
+        <span class="status live">Available</span>
         <h3>CNC training</h3>
         <p>
-          Practice planning a job, setting up the machine, and working with the
-          controller. Shared resources and connected physics will follow.
+          Explore cutting mechanics, calculate speed and feed, write NC
+          programs, and practice setup and operation on a simulated controller.
         </p>
-        <a class="text-link" href="/aems/virtual-shop/"
-          >Visit the virtual shop</a
-        >
+        <a class="text-link" href="/aems/cnc-training/">Explore CNC training</a>
       </div>
     </article>
   </div>
   <p class="available-note">
-    The mechatronics collection is available now. CNC training is coming soon,
-    with the connected virtual shop growing through reviewed releases.
+    Mechatronics and CNC training are available now. Shared physical models and
+    the connected virtual shop will follow through reviewed releases.
   </p>
 </section>
 <section class="section soft contribution">
@@ -190,3 +203,5 @@
     </div>
   </div>
 </section>
+
+<script src="/js/aems-cnc-preview.js" defer></script>

@@ -15,7 +15,8 @@
     "format:check": "prettier --check src astro.config.mjs playwright.config.ts scripts tests",
     "test:browser": "playwright test",
     "test:teaching": "node scripts/test-teaching-models.mjs",
-    "teaching:header": "node scripts/sync-teaching-header.mjs"
+    "teaching:header": "node scripts/sync-teaching-header.mjs",
+    "test:cnc": "node scripts/test-cnc-models.mjs"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",

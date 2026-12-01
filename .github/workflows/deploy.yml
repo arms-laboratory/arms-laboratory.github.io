@@ -30,6 +30,7 @@ jobs:
       - run: npm run build
       - run: npm run validate
       - run: npm run test:teaching
+      - run: npm run test:cnc
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - uses: actions/upload-pages-artifact@v5
