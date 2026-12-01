@@ -105,6 +105,7 @@
   white-space: nowrap;
 }
 .approved-arms-hero {
+  background: var(--paper);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
   gap: 42px;

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 676" role="img" aria-labelledby="title description">
+  <title id="title">CNC training: plan, verify, machine</title>
+  <desc id="description">A silent looping preview of the AEMS CNC training job. A tool mills a rectangular groove in clamped stock, then a drill makes a center hole while the program and workflow indicators advance.</desc>
+  <defs>
+    <linearGradient id="background" x2="0" y2="1"><stop stop-color="#f7f9f8"/><stop offset="1" stop-color="#e5ecef"/></linearGradient>
+    <linearGradient id="table" x2=".75" y2="1"><stop stop-color="#7894a5"/><stop offset="1" stop-color="#395b70"/></linearGradient>
+    <linearGradient id="stock" x2=".7" y2="1"><stop stop-color="#e9cf91"/><stop offset="1" stop-color="#c9a663"/></linearGradient>
+    <linearGradient id="spindle" x2="0" y2="1"><stop stop-color="#edf4f5"/><stop offset="1" stop-color="#8197a2"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#153247" flood-opacity=".17"/></filter>
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+    <clipPath id="screen-clip"><rect x="744" y="150" width="186" height="220" rx="4"/></clipPath>
+    <style>
+      svg{font-family:Arial,Helvetica,sans-serif;background:#e7eef0;fill:#1b3448}
+      .small{font-size:11px;font-weight:700;letter-spacing:1.25px}
+      .micro{font-size:10px;letter-spacing:.55px}
+      .body{font-size:13px}
+      .mono{font-family:Consolas,Menlo,monospace}
+      .muted{fill:#627785}
+      .white{fill:#f4f8fa}
+      .teal{fill:#0a8d91}
+      .gold{fill:#d1a54d}
+      .line{stroke:#c9d6db;stroke-width:1}
+      .flow1{animation:pulse-plan 10s infinite}
+      .flow2{animation:pulse-verify 10s infinite}
+      .flow3{animation:pulse-machine 10s infinite}
+      .flow4{animation:pulse-inspect 10s infinite}
+      .mill-line{stroke-dasharray:388;stroke-dashoffset:0;animation:mill 10s linear infinite}
+      .drill-hole{animation:drill 10s infinite}
+      .mill-tool{animation:mill-tool 10s infinite}
+      .drill-tool{animation:drill-tool 10s infinite}
+      .plan-light{animation:plan-light 10s infinite}
+      .verify-light{animation:verify-light 10s infinite}
+      .cycle-light{animation:cycle-light 10s infinite}
+      .done-light{animation:done-light 10s infinite}
+      .screen-plan{animation:screen-plan 10s infinite}
+      .screen-verify{animation:screen-verify 10s infinite}
+      .screen-mill{animation:screen-mill 10s infinite}
+      .screen-drill{animation:screen-drill 10s infinite}
+      .screen-done{animation:screen-done 10s infinite}
+      .progress{animation:progress 10s linear infinite;transform-origin:41px 630px}
+      .spark{animation:spark 10s infinite}
+      @keyframes mill{0%,29%{stroke-dashoffset:388}64%,100%{stroke-dashoffset:0}}
+      @keyframes drill{0%,70%{opacity:0;transform:scale(.1)}76%,100%{opacity:1;transform:scale(1)}}
+      @keyframes mill-tool{0%,28%,65%,100%{opacity:0}30%,63%{opacity:1}}
+      @keyframes drill-tool{0%,69%,77%,100%{opacity:0}71%,75%{opacity:1}}
+      @keyframes plan-light{0%,16%{opacity:1}20%,100%{opacity:.25}}
+      @keyframes verify-light{0%,15%,31%,100%{opacity:.25}19%,28%{opacity:1}}
+      @keyframes cycle-light{0%,29%,78%,100%{opacity:.25}33%,75%{opacity:1}}
+      @keyframes done-light{0%,76%{opacity:.25}80%,100%{opacity:1}}
+      @keyframes screen-plan{0%,16%{opacity:1}18%,100%{opacity:0}}
+      @keyframes screen-verify{0%,16%,29%,100%{opacity:0}19%,27%{opacity:1}}
+      @keyframes screen-mill{0%,28%,65%,100%{opacity:0}31%,62%{opacity:1}}
+      @keyframes screen-drill{0%,63%,78%,100%{opacity:0}67%,75%{opacity:1}}
+      @keyframes screen-done{0%,77%{opacity:0}81%,100%{opacity:1}}
+      @keyframes pulse-plan{0%,17%{fill:#0b7581}20%,100%{fill:#c5d4d8}}
+      @keyframes pulse-verify{0%,17%,30%,100%{fill:#c5d4d8}20%,27%{fill:#0b7581}}
+      @keyframes pulse-machine{0%,29%,78%,100%{fill:#c5d4d8}33%,75%{fill:#0b7581}}
+      @keyframes pulse-inspect{0%,77%{fill:#c5d4d8}81%,100%{fill:#0b7581}}
+      @keyframes progress{0%{transform:scaleX(.05)}18%{transform:scaleX(.25)}31%{transform:scaleX(.43)}77%{transform:scaleX(.86)}85%,100%{transform:scaleX(1)}}
+      @keyframes spark{0%,30%,35%,40%,45%,50%,55%,60%,65%,100%{opacity:0}33%,38%,43%,48%,53%,58%,63%{opacity:.8}}
+      @media (prefers-reduced-motion:reduce){*{animation:none!important}.mill-line{stroke-dashoffset:0}.mill-tool,.drill-tool{opacity:0}.screen-plan,.screen-verify,.screen-mill,.screen-drill{opacity:0}.screen-done{opacity:1}.progress{transform:scaleX(1)}.flow1,.flow2,.flow3,.flow4{fill:#0b7581}.done-light{opacity:1}}
+    </style>
+  </defs>
+
+  <rect width="960" height="676" fill="url(#background)"/>
+  <rect width="960" height="61" fill="#162e43"/>
+  <rect x="20" y="18" width="5" height="25" fill="#e7ba59"/>
+  <text x="39" y="31" class="small white">AEMS · CNC TRAINING</text>
+  <text x="39" y="47" font-size="11" fill="#9ab6c7">MACHINE OPERATION PREVIEW</text>
+  <rect x="758" y="17" width="182" height="28" rx="14" fill="#23475c" stroke="#53788b"/>
+  <circle cx="776" cy="31" r="5" fill="#6cc2ad"/>
+  <text x="790" y="35" font-size="11" font-weight="700" fill="#dfeef0">SIMULATED WORKFLOW</text>
+
+  <!-- Job plan -->
+  <rect x="20" y="78" width="222" height="493" rx="9" fill="#fff" stroke="#c5d3d9" filter="url(#shadow)"/>
+  <rect x="20" y="78" width="222" height="45" rx="9" fill="#edf2f3"/>
+  <rect x="20" y="112" width="222" height="11" fill="#edf2f3"/>
+  <text x="38" y="106" class="small">01  JOB PLAN</text>
+  <text x="38" y="151" font-size="18" font-weight="700">Mill + drill</text>
+  <text x="38" y="171" class="body muted">80 × 60 × 10 mm stock</text>
+  <rect x="38" y="190" width="186" height="180" rx="5" fill="#f3f6f5" stroke="#d4dfe1"/>
+  <text x="50" y="209" class="micro muted">TOP VIEW · G54 AT X− / Y−</text>
+  <rect x="65" y="225" width="134" height="109" rx="3" fill="#dec58a" stroke="#aa9058" stroke-width="2"/>
+  <rect x="84" y="242" width="96" height="75" rx="2" fill="none" stroke="#af762c" stroke-width="5"/>
+  <circle cx="132" cy="279" r="9" fill="#c28b44"/>
+  <circle cx="132" cy="279" r="5" fill="#f4e5bc"/>
+  <circle cx="65" cy="334" r="5" fill="#0a8d91"/>
+  <path d="M65 340v11m-6-17H48" stroke="#0a8d91" stroke-width="2"/>
+  <text x="49" y="359" font-size="9" font-weight="700" fill="#087c82">G54</text>
+  <text x="38" y="399" class="small muted">TOOLS &amp; OPERATIONS</text>
+  <rect x="38" y="413" width="186" height="57" rx="5" fill="#f8f5ec" stroke="#e2d7bd"/>
+  <rect x="48" y="426" width="33" height="29" rx="4" fill="#caa456"/>
+  <text x="55" y="445" font-size="11" font-weight="700" fill="#fff">T01</text>
+  <text x="91" y="435" font-size="12" font-weight="700">Ø6 end mill</text>
+  <text x="91" y="453" font-size="11" fill="#677780">Rectangular groove · Z−2</text>
+  <rect x="38" y="480" width="186" height="57" rx="5" fill="#f5f8f8" stroke="#d5e0e2"/>
+  <rect x="48" y="493" width="33" height="29" rx="4" fill="#477d90"/>
+  <text x="55" y="512" font-size="11" font-weight="700" fill="#fff">T02</text>
+  <text x="91" y="502" font-size="12" font-weight="700">Ø4 drill</text>
+  <text x="91" y="520" font-size="11" fill="#677780">Center hole · Z−6</text>
+
+  <!-- Machine workspace -->
+  <rect x="258" y="78" width="462" height="493" rx="9" fill="#fff" stroke="#c5d3d9" filter="url(#shadow)"/>
+  <rect x="258" y="78" width="462" height="45" rx="9" fill="#edf2f3"/>
+  <rect x="258" y="112" width="462" height="11" fill="#edf2f3"/>
+  <text x="276" y="106" class="small">02  VIRTUAL MACHINE WORKSPACE</text>
+  <rect x="603" y="89" width="99" height="24" rx="12" fill="#dcecea"/>
+  <text x="622" y="105" font-size="10" font-weight="700" fill="#0b7276">3D VIEW</text>
+  <rect x="276" y="139" width="426" height="367" rx="5" fill="#dce7e9" stroke="#c2d2d8"/>
+  <path d="M276 360H702M276 433H702M315 139v367M387 139v367M459 139v367M531 139v367M603 139v367M675 139v367" stroke="#c9d9de" stroke-width=".8" opacity=".7"/>
+  <text x="293" y="161" class="micro muted">SETUP → TOOLPATH → RESULT</text>
+
+  <!-- Table and vise, drawn as a restrained technical illustration -->
+  <path d="M296 412 515 324 695 400 479 489Z" fill="#27485b" opacity=".22"/>
+  <path d="M300 364 515 277 693 349 478 438Z" fill="url(#table)" stroke="#294d61" stroke-width="2"/>
+  <path d="M300 364v40l178 74v-40ZM478 438v40l215-89v-40Z" fill="#476b7d" stroke="#294d61" stroke-width="2"/>
+  <path d="M330 358 540 274M358 370 569 286M387 382 598 298M416 394 628 310M446 407 656 323" stroke="#a0b8c3" stroke-width="3" opacity=".62"/>
+  <path d="M341 382 555 293M385 400 599 311M429 418 643 329" stroke="#244b61" stroke-width="4" opacity=".55"/>
+  <path d="M367 328 486 280 598 327 480 377Z" fill="#7894a0" stroke="#3c6475" stroke-width="2"/>
+  <path d="M367 328v31l113 47v-29ZM480 377v29l118-48v-31Z" fill="#55788a" stroke="#3c6475" stroke-width="2"/>
+  <path d="M372 314 488 267 608 315 491 363Z" fill="#c7d5d9" stroke="#577584" stroke-width="3"/>
+  <path d="M372 314v27l119 49v-27ZM491 363v27l117-48v-27Z" fill="#90a9b2" stroke="#577584" stroke-width="2"/>
+  <path d="M393 301 487 263 584 301 489 339Z" fill="url(#stock)" stroke="#98753c" stroke-width="2"/>
+  <path d="M393 301v21l96 38v-21ZM489 339v21l95-38v-21Z" fill="#b89454" stroke="#98753c" stroke-width="2"/>
+  <path d="M414 302 487 273 562 302 489 331Z" fill="none" stroke="#a47e3e" stroke-width="4" opacity=".45"/>
+  <path class="mill-line" d="M414 302 487 273 562 302 489 331 414 302" fill="none" stroke="#126f7e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle class="drill-hole" cx="488" cy="302" r="10" fill="#2d5965" stroke="#e3c27e" stroke-width="3" style="transform-origin:488px 302px"/>
+  <circle cx="488" cy="302" r="3" fill="#1c3e4e" opacity=".45"/>
+
+  <!-- Animated spindle: one tool travels the groove, then another drills -->
+  <g class="mill-tool" opacity="0">
+    <ellipse cx="0" cy="0" rx="17" ry="8" fill="#f5b955" opacity=".5" filter="url(#glow)"/>
+    <circle r="5" fill="#da8a25" stroke="#fff2c9" stroke-width="2"/>
+    <path d="M-5-60h10l-2 48-3 10-3-10Z" fill="url(#spindle)" stroke="#557080" stroke-width="1.3"/>
+    <path d="M-7-60h14v-8H-7Z" fill="#547488"/>
+    <path d="m8 3 9 8m-25-3-8 8" class="spark" stroke="#f0bd62" stroke-width="2" stroke-linecap="round"/>
+    <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.29;0.64;1" keyPoints="0;0;1;1" path="M414 302 L487 273 L562 302 L489 331 L414 302"/>
+  </g>
+  <g class="drill-tool" opacity="0" transform="translate(488 302)">
+    <ellipse rx="21" ry="11" fill="#f5b955" opacity=".55" filter="url(#glow)"/>
+    <path d="M-6-68h12v31l-3 24L0 0l-3-13-3-24Z" fill="url(#spindle)" stroke="#557080" stroke-width="1.3"/>
+    <path d="M-8-68h16v-8H-8Z" fill="#547488"/>
+  </g>
+  <circle cx="316" cy="475" r="4" fill="#167c8b"/>
+  <text x="329" y="479" font-size="11" fill="#546d78">Toolpath</text>
+  <circle cx="415" cy="475" r="4" fill="#d1a54d"/>
+  <text x="428" y="479" font-size="11" fill="#546d78">Cutting contact</text>
+  <path d="M277 522h425" class="line"/>
+  <text x="279" y="544" class="micro muted">STOCK CLAMPED</text>
+  <text x="423" y="544" class="micro muted">G54 SET</text>
+  <text x="530" y="544" class="micro muted">T01 → T02</text>
+
+  <!-- Controller -->
+  <rect x="736" y="78" width="204" height="493" rx="9" fill="#203c4c" stroke="#143243" filter="url(#shadow)"/>
+  <text x="753" y="106" class="small white">03  CONTROLLER</text>
+  <rect x="744" y="128" width="188" height="255" rx="5" fill="#0e2532" stroke="#456575" stroke-width="2"/>
+  <rect x="752" y="136" width="172" height="25" rx="2" fill="#173c50"/>
+  <text x="762" y="152" class="micro white mono">O1001  ·  MEM / GRAPH</text>
+  <g clip-path="url(#screen-clip)" font-family="Consolas,Menlo,monospace" font-size="11">
+    <text x="756" y="188" fill="#78d8cb">N20  G54</text>
+    <text x="756" y="210" fill="#c6dadd">N30  T01 M06</text>
+    <text x="756" y="232" fill="#c6dadd">N120 G01 Z-2.0</text>
+    <text x="756" y="254" fill="#c6dadd">N130 X70.0</text>
+    <text x="756" y="276" fill="#c6dadd">N140 Y50.0</text>
+    <text x="756" y="298" fill="#c6dadd">N230 T02 M06</text>
+    <text x="756" y="320" fill="#c6dadd">N280 G81 Z-6.0</text>
+    <rect class="screen-plan" x="752" y="170" width="171" height="25" rx="2" fill="#d0a04b" fill-opacity=".32" opacity="1"/>
+    <rect class="screen-verify" x="752" y="194" width="171" height="25" rx="2" fill="#57b6ad" fill-opacity=".3" opacity="0"/>
+    <rect class="screen-mill" x="752" y="216" width="171" height="66" rx="2" fill="#57b6ad" fill-opacity=".3" opacity="0"/>
+    <rect class="screen-drill" x="752" y="286" width="171" height="42" rx="2" fill="#57b6ad" fill-opacity=".3" opacity="0"/>
+    <rect class="screen-done" x="752" y="333" width="171" height="30" rx="2" fill="#2c7c70" opacity="0"/>
+    <text class="screen-done" x="760" y="353" font-size="11" font-weight="700" fill="#e9fff7" opacity="0">CYCLE COMPLETE ✓</text>
+  </g>
+  <rect x="752" y="395" width="172" height="24" rx="3" fill="#122e3f"/>
+  <circle class="plan-light" cx="767" cy="407" r="5" fill="#e5bb63"/>
+  <text x="780" y="411" font-size="10" fill="#d9e7e8">PROGRAM LOADED</text>
+  <rect x="752" y="430" width="172" height="31" rx="4" fill="#294e62"/>
+  <text x="766" y="449" font-size="11" font-weight="700" fill="#dcebed">GRAPHICS CHECK</text>
+  <circle class="verify-light" cx="905" cy="445" r="6" fill="#72c8b3" opacity=".25"/>
+  <rect x="752" y="471" width="79" height="45" rx="5" fill="#1a725e" stroke="#69b697"/>
+  <text x="765" y="498" font-size="10" font-weight="700" fill="#effef9">CYCLE START</text>
+  <circle class="cycle-light" cx="818" cy="482" r="5" fill="#a8f2b5" opacity=".25"/>
+  <rect x="845" y="471" width="79" height="45" rx="5" fill="#a13f39" stroke="#d47c70"/>
+  <text x="866" y="498" font-size="10" font-weight="700" fill="#fff">E-STOP</text>
+  <rect x="752" y="528" width="172" height="26" rx="4" fill="#122e3f"/>
+  <circle class="done-light" cx="767" cy="541" r="5" fill="#86d3ab" opacity=".25"/>
+  <text x="780" y="545" font-size="10" fill="#d9e7e8">RESULT INSPECTED</text>
+
+  <!-- Sequence strip -->
+  <rect x="20" y="587" width="920" height="70" rx="8" fill="#fff" stroke="#c5d3d9"/>
+  <text x="40" y="612" class="small muted">TRAINING SEQUENCE</text>
+  <line x1="40" y1="630" x2="919" y2="630" stroke="#dae4e6" stroke-width="5" stroke-linecap="round"/>
+  <rect class="progress" x="41" y="628" width="877" height="4" rx="2" fill="#0d8790"/>
+  <circle class="flow1" cx="104" cy="630" r="9" fill="#0b7581" stroke="#fff" stroke-width="3"/>
+  <circle class="flow2" cx="347" cy="630" r="9" fill="#c5d4d8" stroke="#fff" stroke-width="3"/>
+  <circle class="flow3" cx="589" cy="630" r="9" fill="#c5d4d8" stroke="#fff" stroke-width="3"/>
+  <circle class="flow4" cx="858" cy="630" r="9" fill="#c5d4d8" stroke="#fff" stroke-width="3"/>
+  <text x="76" y="650" font-size="11" font-weight="700">PLAN</text>
+  <text x="323" y="650" font-size="11" font-weight="700">VERIFY</text>
+  <text x="561" y="650" font-size="11" font-weight="700">MACHINE</text>
+  <text x="830" y="650" font-size="11" font-weight="700">INSPECT</text>
+</svg>

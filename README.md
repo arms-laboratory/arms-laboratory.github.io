@@ -72,10 +72,15 @@ Reduced-motion visitors receive a still scene with Play and Talk controls.
 Assets are in `public/images/aems/`; playback is in `public/js/aems-shop.js`.
 The standalone simulator header template follows the same AEMS navigation.
 
-CNC training is marked Coming soon for this release. When it is ready, update
-the home, Learning tools, Development, and Virtual shop content together so
-status labels and destinations stay consistent. Keep the construction scene
-separate from the CNC training application.
+CNC training is available at `/aems/cnc-training/`: cutting mechanics and
+calculators, NC programming and assessment, machine-operation practice, and
+common-mistake cases. Its dependency-free static source is in
+`public/aems/cnc-training/`. Drafts, cutting plans, and lesson results use
+browser-local storage when available; machine setup resets on reload. These
+are bounded teaching models, with shared physics and measured validation still
+planned. Keep the construction scene separate from the training application.
+The supplied illustrated homepage SVG has pause/resume, visibility handling,
+and a completed still frame for reduced-motion preferences.
 
 ## GitHub Pages deployment
 

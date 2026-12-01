@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 500" role="img" aria-labelledby="title desc">
+<title id="title">Orthogonal cutting section diagram</title>
+<desc id="desc">Orthogonal cutting section showing the uncut and formed chip, shear plane, rake face, flank face, rake and shear angles, clearance, and relative cutting motion.</desc>
+<defs>
+<pattern id="workdots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx=".7" cy=".8" r=".22" fill="#80aaa5"/><circle cx="2.9" cy="2.6" r=".2" fill="#a6c8c3"/></pattern>
+<pattern id="chipdots" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx=".8" cy=".7" r=".18" fill="#bf6b38"/><circle cx="2.3" cy="2" r=".16" fill="#d98a52"/></pattern>
+<marker id="arrow" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.3" markerHeight="4.3" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#173d55"/></marker>
+<marker id="dim" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0 0 8 4 0 8Z" fill="#222"/></marker>
+</defs>
+<rect width="1040" height="500" rx="16" fill="#f8faf9"/><text x="25" y="31" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#557180">ORTHOGONAL CUTTING · SECTION VIEW</text><rect x="20" y="48" width="1000" height="432" rx="12" fill="white" stroke="#d7e3e6"/><g transform="translate(70 30) scale(1.9)">
+<path d="M48 143H114L160 171H289V221H48Z" fill="#d3e9e4" stroke="#628d88" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M48 143H114L160 171H289V221H48Z" fill="url(#workdots)"/>
+<path d="M160 171L180 48Q185 47 189 53Q195 55 201 52Q207 51 211 55Q218 58 225 56Q231 55 237 58Q244 59 249 58Q258 57 264 63Q268 66 273 66L260 150Z" fill="#d9e8ea" stroke="#41677b" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M114 143C118 125 120 109 119 97C119 86 114 77 106 70Q111 65 117 66Q124 61 130 61Q138 62 143 59Q150 58 154 58Q157 54 160 55C167 68 170 82 170 98C170 118 164 147 160 171Z" fill="#f3b77c" stroke="#a5572c" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M114 143C118 125 120 109 119 97C119 86 114 77 106 70Q111 65 117 66Q124 61 130 61Q138 62 143 59Q150 58 154 58Q157 54 160 55C167 68 170 82 170 98C170 118 164 147 160 171Z" fill="url(#chipdots)"/>
+<path d="M160 18V49" fill="none" stroke="#52717f" stroke-width=".9" stroke-dasharray="2 2"/>
+<path d="M160 49 A122 122 0 0 1 179.6 50.6" fill="none" stroke="#0e7469" stroke-width="1.3"/>
+<text x="163" y="42" font-family="Arial,sans-serif" font-size="9" font-weight="700" font-style="italic" fill="#0e7469">α</text>
+<path d="M119 94L166 84" fill="none" stroke="#222" stroke-width=".85" marker-start="url(#dim)" marker-end="url(#dim)"/>
+<text x="137" y="90" font-family="Arial,sans-serif" font-size="10" font-style="italic" fill="#222">t<tspan baseline-shift="sub" font-size="7">c</tspan></text>
+<path d="M84 146V168" fill="none" stroke="#222" stroke-width=".85" marker-start="url(#dim)" marker-end="url(#dim)"/>
+<path d="M72 143H91M67 171H93" fill="none" stroke="#222" stroke-width=".65"/>
+<text x="78" y="160" font-family="Arial,sans-serif" font-size="10" font-style="italic" fill="#222">t<tspan baseline-shift="sub" font-size="7">o</tspan></text>
+<path d="M88 183L114 143M134 210L160 171" fill="none" stroke="#222" stroke-width=".8"/>
+<path d="M94 176L138 202" fill="none" stroke="#222" stroke-width=".85" marker-start="url(#dim)" marker-end="url(#dim)"/>
+<text x="112" y="188" font-family="Arial,sans-serif" font-size="10" font-style="italic" fill="#222" transform="rotate(29 112 188)">t<tspan baseline-shift="sub" font-size="7">s</tspan></text>
+<path d="M104 171H160" fill="none" stroke="#52717f" stroke-width=".8" stroke-dasharray="2 2"/>
+<path d="M127 171A33 33 0 0 1 131.8 153.6" fill="none" stroke="#a5572c" stroke-width="1.3"/>
+<text x="115" y="163" font-family="Arial,sans-serif" font-size="10" font-weight="700" font-style="italic" fill="#a5572c">φ</text>
+<text x="65" y="105" font-family="Arial,sans-serif" font-size="10" fill="#222">Chip</text>
+<path d="M89 104Q103 101 117 110" fill="none" stroke="#222" stroke-width=".8" marker-end="url(#arrow)"/>
+<text x="207" y="107" font-family="Arial,sans-serif" font-size="10" fill="#222">Tool</text>
+<text x="7" y="183" font-family="Arial,sans-serif" font-size="10" fill="#222">Work</text>
+<path d="M34 180Q44 179 61 187" fill="none" stroke="#222" stroke-width=".8" marker-end="url(#arrow)"/>
+
+</g>
+<!-- The keyed leaders keep the tool and chip geometry visible at small screen sizes. -->
+<g font-family="Arial,sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+<path d="M432 183 396 230M527 266 500 328.5M310 289 305 312M606 385 535 355" fill="none" stroke="#52717f" stroke-width="1.5"/>
+<g fill="#fff" stroke="#126f68" stroke-width="2"><circle cx="439" cy="180" r="12"/><circle cx="530" cy="254" r="12"/><circle cx="310" cy="276" r="12"/><circle cx="617" cy="388" r="12"/></g>
+<g fill="#075f57"><text x="439" y="184">1</text><text x="530" y="258">2</text><text x="310" y="280">3</text><text x="617" y="392">4</text></g>
+</g>
+<circle cx="500" cy="328.5" r="3" fill="#126f68"/>
+<path d="M270 275H178" fill="none" stroke="#0e7469" stroke-width="2.3" marker-end="url(#arrow)"/>
+<text x="100" y="263" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#0e7469">relative cutting motion</text>
+<path d="M426 355 A52 52 0 0 0 424.8 344.2" fill="none" stroke="#0e7469" stroke-width="1.5"/>
+<path d="M696 68V460" stroke="#d7e3e6" stroke-width="1"/>
+<g font-family="Arial,sans-serif" fill="#173d55">
+<text x="720" y="91" font-size="15" font-weight="700">Terms at the cutting edge</text>
+<text x="720" y="120" font-size="13" font-weight="700">1  Rake face</text><text x="738" y="137" font-size="11.5" fill="#496574">Chip flows along this tool face.</text>
+<text x="720" y="164" font-size="13" font-weight="700">2  Flank face</text><text x="738" y="181" font-size="11.5" fill="#496574">Faces the newly machined surface.</text>
+<text x="720" y="208" font-size="13" font-weight="700">3  Shear plane</text><text x="738" y="225" font-size="11.5" fill="#496574">Idealized plane where stock shears.</text>
+<text x="720" y="252" font-size="13" font-weight="700">4  Machined surface</text><text x="738" y="269" font-size="11.5" fill="#496574">Surface left behind the edge.</text>
+<path d="M720 286H993" stroke="#d7e3e6"/>
+<text x="720" y="310" font-size="13" font-weight="700">t<tspan baseline-shift="sub" font-size="9">o</tspan>  Uncut chip thickness</text>
+<text x="720" y="338" font-size="13" font-weight="700">t<tspan baseline-shift="sub" font-size="9">c</tspan>  Formed chip thickness</text>
+<text x="720" y="366" font-size="13" font-weight="700">t<tspan baseline-shift="sub" font-size="9">s</tspan>  Shear-plane length</text>
+<text x="720" y="394" font-size="13" font-weight="700">α  Rake angle · φ  Shear angle</text>
+<text x="738" y="411" font-size="11.5" fill="#496574">α: vertical to rake; φ: horizontal to shear.</text>
+<text x="720" y="434" font-size="13" font-weight="700">Clearance angle</text>
+<text x="738" y="451" font-size="11.5" fill="#496574">Between flank and machined surface.</text>
+</g>
+</svg>
