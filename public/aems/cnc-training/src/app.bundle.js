@@ -698,7 +698,7 @@ function createMachineAudio() {
   }
 
   function play(cue) {
-    if (!enabled) return;
+    if (!enabled || document.hidden) return;
     switch (cue) {
       case 'key': tone(520, 0.035, 'triangle', 0.012, 0, 350); break;
       case 'jog': tone(260, 0.075, 'triangle', 0.026, 0, 180); break;
@@ -1268,7 +1268,7 @@ function render() {
   $('lamp-alarm').classList.toggle('lit', state.phase === 'alarm' || state.collisionAlarm);
   $('crash-alert').hidden = !state.crashPending;
   $('estop-btn').classList.toggle('crash-prompt', state.crashPending);
-  $('screen-status').textContent = state.phase === 'running' ? 'CYCLE' : state.phase === 'singleblock' ? 'SINGLE BLOCK' : state.phase === 'optionalstop' ? 'OPTIONAL STOP' : state.phase === 'complete' ? 'END' : state.phase === 'alarm' ? 'ALARM' : state.powerOn ? 'READY' : 'POWER OFF';
+  $('screen-status').textContent = state.phase === 'running' ? 'CYCLE' : state.phase === 'singleblock' ? 'SINGLE BLOCK' : state.phase === 'optionalstop' ? 'OPTIONAL STOP' : state.phase === 'hold' ? 'FEED HOLD' : state.powerOn && !state.estopReleased ? 'E-STOP' : state.phase === 'complete' ? 'END' : state.phase === 'alarm' ? 'ALARM' : state.powerOn ? 'READY' : 'POWER OFF';
   $('screen-clock').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   $('estop-btn').textContent = state.estopReleased ? 'E-stop released' : 'E-stop engaged';
   $('estop-btn').className = `switch ${state.estopReleased ? 'good' : 'danger'}`;

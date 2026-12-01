@@ -104,3 +104,11 @@ button,input,select,textarea { max-width:100%; }
 .site-header,.lab .lab-header,.aems-header { min-width:0; }
 .lab .lab-main { width:100%; box-sizing:border-box; }
 @media(max-width:650px){.aems-header{padding:18px 20px}.aems-brand{flex-wrap:wrap;gap:8px}.aems-brand span{font-size:12px}.aems-brand img{width:98px}.site-header .site-nav a,body.landing .site-header .site-nav a,.lab .lesson-nav a{font-size:14px}.lab .lab-hero h1,.hero h1{font-size:clamp(30px,8vw,38px)}.lab .header-actions{flex-wrap:wrap}.lab .aems-site-footer{padding:24px 20px}}
+/* Reviewed contrast and keyboard access for lesson annotations. */
+.demo-readouts>div>span { color:#465969; font-size:14px; }
+.lab .job-heading small,.lab #lesson-tip-text,.lab .view-legend,.lab .spatial-copy>small,.lab .manual-note,.lab .field-label,.lab .magazine-pocket>span,.lab .lab-footer { color:#465969; font-size:14px; line-height:1.5; }
+.lab .badge { color:#765216; font-size:14px; }
+.lab .badge.good { color:#145b43; }
+.lab .badge.bad { color:#963a32; }
+.lab .view-legend { flex-wrap:wrap; }
+[tabindex="0"]:focus-visible { outline:3px solid #bc3b20;outline-offset:3px; }

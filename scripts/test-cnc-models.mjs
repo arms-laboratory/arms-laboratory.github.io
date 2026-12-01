@@ -2,6 +2,22 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
+const definitions = ["training-core.bundle", "app.bundle"].map(
+  (name) =>
+    readFileSync(
+      new URL(`../public/aems/cnc-training/src/${name}.js`, import.meta.url),
+      "utf8",
+    )
+      .replaceAll("\r\n", "\n")
+      .match(/const Fanuc = \(\(\) => \{[\s\S]*?\n\}\)\(\);/)?.[0],
+);
+assert.ok(definitions[0], "Bundled CNC model exists");
+assert.equal(
+  definitions[0],
+  definitions[1],
+  "Both runtime model copies must match",
+);
+
 const context = vm.createContext({ window: {} });
 for (const name of ["training-core.bundle", "cutting-math", "nc-assessment"]) {
   vm.runInContext(
