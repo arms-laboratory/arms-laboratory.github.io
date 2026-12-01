@@ -257,6 +257,9 @@ body {
   }
 }
 @media (max-width: 600px) {
+  .approved-arms-hero h1 {
+    font-size: clamp(2rem, 10vw, 3rem);
+  }
   .affiliation span:last-child,
   .aems-affiliation-bar span:last-child {
     display: none;
