@@ -184,3 +184,5 @@ body.training-focus>.aems-header,body.training-focus>.aems-affiliation-bar,body.
 .lab .control-card .mdi-result{font:12px/1.5 "Courier New",monospace;padding:9px;margin-top:10px}
 .lab .control-card .current-block p{font-size:12px}
 @media(max-width:560px){.lab .help-trigger{width:34px;min-width:34px;height:34px;min-height:34px}}
+
+.lab .control-card .jog-step label,.lab .control-card .jog-axis span{color:#465969}

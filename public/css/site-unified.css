@@ -244,7 +244,7 @@ body {
   .site-header[data-menu-open="false"] #main-nav {
     display: none;
   }
-  .hero {
+  .site .hero {
     grid-template-columns: 1fr;
   }
   .screen.cnc-preview {
