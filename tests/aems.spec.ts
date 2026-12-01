@@ -164,6 +164,58 @@ test("reduced motion, keyboard menu, and explicit playback remain usable", async
   ).toBeFocused();
 });
 
+test("shop walking and construction sounds respect mute and pause", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const events: number[] = [];
+    const observed = window as typeof window & { aemsAudioEvents: number[] };
+    observed.aemsAudioEvents = events;
+    const NativeAudio = window.AudioContext;
+    window.AudioContext = class extends NativeAudio {
+      createOscillator() {
+        const oscillator = super.createOscillator();
+        const setFrequency = oscillator.frequency.setValueAtTime.bind(
+          oscillator.frequency,
+        );
+        oscillator.frequency.setValueAtTime = (value, when) => {
+          events.push(value);
+          return setFrequency(value, when);
+        };
+        return oscillator;
+      }
+    };
+  });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/aems/virtual-shop/");
+  const frequencies = () =>
+    page.evaluate(
+      () =>
+        (window as typeof window & { aemsAudioEvents: number[] })
+          .aemsAudioEvents,
+    );
+  expect(await frequencies()).toEqual([]);
+  await page.getByRole("button", { name: "Sound off", exact: true }).click();
+  await expect
+    .poll(async () => (await frequencies()).some((f) => f <= 160), {
+      timeout: 5000,
+    })
+    .toBe(true);
+  await expect
+    .poll(async () => (await frequencies()).some((f) => f >= 700), {
+      timeout: 5000,
+    })
+    .toBe(true);
+  await page.getByRole("button", { name: "Pause scene", exact: true }).click();
+  const paused = (await frequencies()).length;
+  await page.waitForTimeout(350);
+  expect((await frequencies()).length).toBe(paused);
+  await page.getByRole("button", { name: "Sound on", exact: true }).click();
+  await page.getByRole("button", { name: "Resume scene", exact: true }).click();
+  await page.waitForTimeout(500);
+  expect((await frequencies()).length).toBe(paused);
+});
+
 test("AEMS pages fit narrow phones and intermediate widths", async ({
   page,
 }, info) => {

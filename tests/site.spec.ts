@@ -184,6 +184,54 @@ test("research titles precede uncropped visuals across screen sizes", async ({
   }
 });
 
+test("ARMS header and hero share the content gutters at every width", async ({
+  page,
+}, info) => {
+  const widths =
+    info.project.name === "desktop"
+      ? [900, 1024, 1440, 1920, 2560]
+      : [320, 360, 390, 768];
+  await page.goto("/");
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 1100 });
+    const layout = await page.evaluate(() => {
+      const rect = (selector: string) =>
+        document.querySelector(selector)!.getBoundingClientRect();
+      const logo = rect(".approved-arms-header .brand");
+      const hero = rect(".approved-arms-hero > div");
+      const image = rect(".approved-arms-hero figure");
+      const research = rect("#research .section-head");
+      return {
+        logoLeft: logo.left,
+        heroLeft: hero.left,
+        researchLeft: research.left,
+        imageRight: image.right,
+        researchRight: research.right,
+        imageWidth: image.width,
+        contentWidth: research.width,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+    expect(
+      Math.abs(layout.logoLeft - layout.researchLeft),
+      `logo at ${width}px`,
+    ).toBeLessThan(1);
+    expect(
+      Math.abs(layout.heroLeft - layout.researchLeft),
+      `hero at ${width}px`,
+    ).toBeLessThan(1);
+    expect(
+      Math.abs(layout.imageRight - layout.researchRight),
+      `image at ${width}px`,
+    ).toBeLessThan(1);
+    expect(layout.overflow).toBe(false);
+    if (width > 850) {
+      expect(layout.contentWidth).toBeLessThanOrEqual(1281);
+      expect(layout.imageWidth).toBeLessThan(650);
+    }
+  }
+});
+
 test("publications expand, filter, search, and report no results", async ({
   page,
 }) => {
