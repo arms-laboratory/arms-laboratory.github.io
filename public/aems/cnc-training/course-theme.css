@@ -112,3 +112,4 @@ button,input,select,textarea { max-width:100%; }
 .lab .badge.bad { color:#963a32; }
 .lab .view-legend { flex-wrap:wrap; }
 [tabindex="0"]:focus-visible { outline:3px solid #bc3b20;outline-offset:3px; }
+.lab .manual-measure-box>.manual-note { color:#465969; font-size:14px; }
