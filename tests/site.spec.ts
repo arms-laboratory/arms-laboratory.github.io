@@ -537,7 +537,7 @@ test("search engine files use the university domain", async ({ request }) => {
   const xml = await sitemap.text();
   expect(xml).not.toContain("https://arms-laboratory.github.io");
   expect(xml.match(/<loc>https:\/\/arms\.engr\.ucdavis\.edu\//g)?.length).toBe(
-    30,
+    35,
   );
   expect(xml).toContain("<loc>https://arms.engr.ucdavis.edu/teaching/</loc>");
 });
