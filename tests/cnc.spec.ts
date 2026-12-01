@@ -20,6 +20,10 @@ for (const file of [
     });
     expect((await page.goto(base + file))?.status()).toBe(200);
     await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+      "href",
+      "/favicon.png",
+    );
     await page.keyboard.press("Tab");
     await expect(page.locator(".aems-skip")).toBeFocused();
     await page.keyboard.press("Enter");
@@ -207,20 +211,23 @@ test("homepage preview pauses and respects reduced motion; ARMS sections are dis
   await expect(toggle).toBeEnabled();
   await toggle.click();
   await expect(toggle).toHaveText("Play preview");
-  expect(
-    await page
-      .locator("#cnc-preview")
-      .evaluate((el: HTMLObjectElement) =>
-        (
-          el.contentDocument!.documentElement as unknown as SVGSVGElement
-        ).animationsPaused(),
-      ),
-  ).toBe(true);
+  await expect(page.locator("#cnc-preview")).toHaveAttribute(
+    "src",
+    /poster\.png$/,
+  );
   await toggle.click();
   await expect(toggle).toHaveText("Pause preview");
+  await expect(page.locator("#cnc-preview")).toHaveAttribute(
+    "src",
+    /controller\.webp$/,
+  );
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(toggle).toBeDisabled();
   await expect(toggle).toContainText("still preview");
+  await expect(page.locator("#cnc-preview")).toHaveAttribute(
+    "src",
+    /poster\.png$/,
+  );
   await page.goto("/");
   const colors = await page.evaluate(() => [
     getComputedStyle(document.querySelector(".approved-arms-hero")!)

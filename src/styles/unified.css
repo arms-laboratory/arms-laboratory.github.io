@@ -1,0 +1,318 @@
+:root {
+  --gutter: max(24px, calc((100vw - 1280px) / 2));
+  --ink: #172c43;
+  --muted: #526170;
+  --paper: #f8f8f4;
+  --line: #ccd3d8;
+  --accent: #bc3b20;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.site,
+.panel > .site {
+  max-width: none;
+  margin: 0;
+  box-shadow: none;
+  background: #fff;
+}
+.affiliation,
+.aems-affiliation-bar {
+  max-width: none;
+  margin: 0;
+  padding: 8px var(--gutter);
+  font-size: 12px;
+  line-height: 1.5;
+  background: #172c43;
+  color: #e7ebef;
+}
+.site-header,
+.site-header.approved-arms-header,
+.aems-header {
+  max-width: none;
+  margin: 0;
+  padding: 20px var(--gutter);
+  min-height: 122px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.site-header .brand,
+.site-header.approved-arms-header .brand,
+.aems-brand {
+  width: auto;
+  margin: 0;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.site-header .brand img,
+.site-header.approved-arms-header .brand img,
+.site-header .brand > .logo,
+.aems-brand img {
+  width: 150px;
+  height: 81px;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+}
+.site-header .brand .aems-affiliation,
+.aems-brand span {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  padding-left: 18px;
+  border-left: 1px solid var(--line);
+  white-space: nowrap;
+  max-width: none;
+}
+.site-header #main-nav,
+.site-header .nav,
+.aems-global-nav {
+  font-size: 14px;
+  gap: 24px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.site-header #main-nav a,
+.site-header .nav a,
+.aems-global-nav a {
+  font-size: 14px;
+  min-height: 40px;
+  font-weight: 400;
+}
+.site-header :is(#main-nav, .nav) a[aria-current="page"],
+.aems-global-nav a[aria-current="page"] {
+  border-bottom: 2px solid var(--accent);
+  font-weight: 600;
+}
+.section,
+.hero,
+.approved-arms-hero,
+.section.shop-hero {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.review-intro,
+.detail-intro,
+.approved-arms-hero,
+.tools-intro,
+.hero {
+  background: var(--paper);
+}
+.review-intro {
+  padding: 58px var(--gutter) 60px;
+}
+.review-intro h1 {
+  font-size: clamp(2.8rem, 4.8vw, 4.7rem);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  margin: 0 0 24px;
+  font-weight: 600;
+  max-width: 22ch;
+}
+.review-intro .eyebrow {
+  margin: 0 0 18px;
+}
+.review-intro p:last-child {
+  margin-bottom: 0;
+}
+.people-page,
+.publications {
+  padding-top: 44px;
+}
+.people-page h1 {
+  margin-bottom: 24px;
+}
+.hero {
+  padding-top: 58px;
+  padding-bottom: 58px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 42px;
+}
+.hero h1,
+.approved-arms-hero h1 {
+  font-size: clamp(3rem, 4.8vw, 4.4rem);
+}
+.hero .lead {
+  font-size: 18px;
+  line-height: 1.65;
+}
+.hero .tagline {
+  font-size: 20px;
+}
+.screen.cnc-preview {
+  max-width: 550px;
+  width: 100%;
+  justify-self: end;
+}
+.screen iframe {
+  width: 100%;
+  display: block;
+}
+.screen figcaption {
+  font-size: 14px;
+}
+.section .card p,
+.section .step p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.status,
+.screen-bar {
+  font-size: 14px;
+}
+.site-footer,
+.footer {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.aems-site-footer {
+  max-width: none;
+  padding: 32px var(--gutter);
+  background: #172c43;
+  color: #e7ebef;
+  font-size: 14px;
+}
+.aems-site-footer a,
+.aems-site-footer strong {
+  color: inherit;
+}
+.site > .footer {
+  background: #172c43;
+  color: #e7ebef;
+  padding: 32px var(--gutter);
+}
+.site > .footer a {
+  color: inherit;
+}
+.aems-compact {
+  background: #eef1f1;
+}
+.lab-header {
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: var(--gutter) !important;
+  padding-right: var(--gutter) !important;
+}
+.lab .lab-main {
+  max-width: 1328px !important;
+  margin: auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+@media (max-width: 1100px) {
+  .site-header,
+  .aems-header {
+    flex-wrap: wrap;
+  }
+  .site-header #main-nav,
+  .site-header .nav,
+  .aems-global-nav {
+    gap: 18px;
+  }
+}
+@media (max-width: 900px) {
+  .site-header .brand img,
+  .site-header.approved-arms-header .brand img,
+  .site-header .brand > .logo,
+  .aems-brand img {
+    width: 124px;
+    height: 67px;
+  }
+  .site-header,
+  .site-header.approved-arms-header,
+  .aems-header {
+    min-height: 104px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+  .site-header[data-menu-open="false"] #main-nav {
+    display: none;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .screen.cnc-preview {
+    justify-self: start;
+  }
+  .review-intro {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+}
+@media (max-width: 600px) {
+  .affiliation span:last-child,
+  .aems-affiliation-bar span:last-child {
+    display: none;
+  }
+  .site-header,
+  .site-header.approved-arms-header,
+  .aems-header {
+    gap: 14px;
+  }
+  .site-header .brand img,
+  .site-header.approved-arms-header .brand img,
+  .site-header .brand > .logo,
+  .aems-brand img {
+    width: 108px;
+    height: 58px;
+  }
+  .site-header .brand .aems-affiliation,
+  .aems-brand span {
+    font-size: 12px;
+    line-height: 1.45;
+    padding-left: 12px;
+  }
+  .site-header .brand,
+  .aems-brand {
+    gap: 12px;
+  }
+  .section,
+  .hero {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .review-intro h1 {
+    font-size: 42px;
+  }
+  .aems-global-nav {
+    width: 100%;
+  }
+}
+
+.approved-arms-header ~ main > section:first-child {
+  background: var(--paper);
+}
+
+.cnc-preview picture,
+.cnc-preview #cnc-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+body:has(> .aems-header) > main#main-content {
+  width: 100%;
+  max-width: 1328px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+@media (max-width: 600px) {
+  body:has(> .aems-header) > main#main-content {
+    padding-inline: 20px;
+  }
+}

@@ -21,13 +21,15 @@ const years = [...new Set(records.map((r) => r.year))];
   description={`Browse ${records.length} ARMS Laboratory publications by year, search term, and research topic.`}
   current="/publications/"
 >
-  <section class="section publications">
+  <section class="review-intro">
     <p class="eyebrow">Research outputs</p>
     <h1>Publications</h1>
     <p class="lead">
       Research in manufacturing processes, machine tools, and experimental
       methods.
     </p>
+  </section>
+  <section class="section publications">
     <div class="pub-controls">
       <label for="pub-search">
         Search publications
