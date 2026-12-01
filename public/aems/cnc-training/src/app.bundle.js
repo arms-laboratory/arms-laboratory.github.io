@@ -1309,9 +1309,9 @@ function render() {
     : state.inspection?.kind === 'tool'
       ? `Setter contact recorded for T0${state.inspection.tool}. Read the spindle machine Z here; calculate the tool length using the lesson instructions, then enter H0${state.inspection.tool} on OFFSET.`
       : state.activeTool === 3
-        ? 'T03 is in the spindle. Select JOG, open the door, then choose Guided demo or Manual positioning in Machine access.'
+        ? 'T03 is in the spindle. Select JOG, then choose Guided demo or Manual positioning in Machine access.'
         : state.activeTool === 1 || state.activeTool === 2
-          ? `T0${state.activeTool} is in the spindle. Select JOG, open the door, then choose a guided or manual setter touch for H0${state.activeTool}.`
+          ? `T0${state.activeTool} is in the spindle. Select JOG, then choose a guided or manual setter touch for H0${state.activeTool}.`
           : 'Load T03 in the magazine, then call it with T03 M06 in MDI.';
   $('program-loaded').textContent = $('program-editor').value.trim() ? 'O1001 LOADED' : 'NO PROGRAM';
   $('program-editor').disabled = state.mode !== 'EDIT' || state.phase === 'running';
@@ -1607,7 +1607,7 @@ document.querySelectorAll('[data-key]').forEach(button => button.addEventListene
 }));
 $('probe-stock').addEventListener('click', () => {
   if (!requireState(state.activeTool === 3 && state.probeMounted, 'Call T03 with T03 M06 in MDI before probing the stock corner.')) return;
-  if (!requireState(state.powerOn && state.mode === 'JOG' && !state.doorClosed && state.clamped && Object.values(state.axesHomed).every(Boolean), 'For stock probing: reference all axes, clamp stock, open door, and select JOG.')) return;
+  if (!requireState(state.powerOn && state.estopReleased && !state.collisionAlarm && state.mode === 'JOG' && state.clamped && Object.values(state.axesHomed).every(Boolean), 'For stock probing: reference all axes, clamp stock, and select JOG. The door may remain closed.')) return;
   if (state.guidedProbeIndex === guidedProbeOrder.length) {
     state.guidedProbeIndex = 0;
     state.measurements.probeAxes = { x: false, y: false, z: false };
@@ -1627,11 +1627,11 @@ $('probe-stock').addEventListener('click', () => {
 });
 for (const n of [1, 2]) $(`measure-t${n}`).addEventListener('click', () => {
   if (!requireState(state.activeTool === n, `Call T0${n} with T0${n} M06 in MDI before measuring it.`)) return;
-  if (!requireState(state.powerOn && state.mode === 'JOG' && !state.doorClosed && state.toolsLoaded[n], `For T0${n} measurement: load the tool, open door, and select JOG.`)) return;
+  if (!requireState(state.powerOn && state.estopReleased && !state.collisionAlarm && state.mode === 'JOG' && state.toolsLoaded[n], `For T0${n} measurement: load the tool and select JOG. The door may remain closed.`)) return;
   state.measurements[n] = true; showConcept('tool'); showMeasurement('tool', n); notice(`T0${n} length measured: ${tools[n].actualLength.toFixed(1)} mm. Enter H0${n} in Step 4 or OFFSET.`, 'good'); render();
 });
 function manualTouchReady(target, label) {
-  if (!requireState(state.powerOn && state.estopReleased && state.mode === 'JOG' && !state.doorClosed && state.clamped && Object.values(state.axesHomed).every(Boolean) && !state.collisionAlarm, 'For manual touch-off: power on, reference all axes, clamp stock, open the door, select JOG, and clear any collision alarm.')) return false;
+  if (!requireState(state.powerOn && state.estopReleased && state.mode === 'JOG' && state.clamped && Object.values(state.axesHomed).every(Boolean) && !state.collisionAlarm, 'For manual touch-off: power on, reference all axes, clamp stock, select JOG, and clear any collision alarm.')) return false;
   if (!requireState(Number($('jog-step').value) <= 0.1, 'Select the 0.1 mm jog increment before recording a manual touch.')) return false;
   const near = ['x', 'y'].every(axis => Math.abs(state.position[axis] - target[axis]) <= 0.15) && state.position.z >= target.z - 1e-9 && state.position.z <= target.z + 0.15;
   if (!requireState(near, `Move the active ${label} to within 0.15 mm of the contact point from above, using MDI for a clear approach and JOG for the final increment.`)) return false;

@@ -1,0 +1,188 @@
+/* CNC workspace: compact controls and a distraction-free operating workspace. */
+.lab{min-height:0;font:14px/1.45 "Segoe UI",Arial,sans-serif}
+.lab :is(button,input,select,textarea){font-size:13px;line-height:1.4}
+.lab :is(p,.micro,.spatial-copy>small,.manual-note){font-size:14px;line-height:1.5}
+.lab button{min-height:36px;cursor:pointer}.lab button:disabled{cursor:not-allowed}
+.lab :is(button,input,select,textarea,summary,a):focus-visible{outline:3px solid #b65522;outline-offset:3px}
+.lab .prototype-note{font-size:13px;padding:12px 0;color:#526170;border-bottom:1px solid #ccd3d8;margin:0 0 18px;max-width:none}
+.lab .lab-hero{margin-bottom:22px}.lab .lab-hero h1{font-size:clamp(30px,3vw,42px)}
+.lab .lab-columns,.lab.focused .lab-columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(560px,1.05fr);gap:16px;align-items:start}
+.lab .view-card,.lab.focused .view-card{grid-column:1;grid-row:1;min-width:0}
+.lab .machine-access-card,.lab.focused .machine-access-card{grid-column:1;grid-row:2;min-width:0}
+.lab .lab-right,.lab.focused .lab-right{display:block;grid-column:2;grid-row:1/3;min-width:0;width:auto}
+.lab .training-setup{grid-column:1/-1;grid-row:3}.lab .training-lessons{grid-column:1/-1;grid-row:4}
+.lab .lab-left,.lab .lab-center{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px;min-width:0}
+.lab .concepts-heading,.lab .concept-card{grid-column:1/-1}.lab .training-reference{margin-top:18px}
+.lab .training-info{background:#fff;border:1px solid #ccd3d8;min-width:0}
+.lab .training-info>summary{padding:12px 14px;min-height:44px;cursor:pointer;font:600 14px/1.45 "Segoe UI",Arial,sans-serif;color:#263f50;list-style:none;display:flex;align-items:center;gap:9px}
+.lab .training-info>summary::-webkit-details-marker{display:none}
+.lab .training-info>summary:before{content:'›';font:20px/1 Arial;display:inline-block;transform:rotate(0);width:12px;flex:none}
+.lab .training-info[open]>summary:before{transform:rotate(90deg)}
+.lab .training-info[open]>summary{border-bottom:1px solid #dce3e7;background:#f5f7f7}.lab .training-info summary:hover{background:#eaf0f3}
+.lab .card-heading{padding:12px 14px;gap:10px;min-height:56px;flex-wrap:wrap}
+.lab .card-heading h2{font:600 16px/1.3 "Segoe UI",Arial,sans-serif;margin:0}
+.lab .card-heading p{font-size:13px;margin-top:3px}.lab .section-index{font-size:11px}
+.lab .badge{font-size:11px;line-height:1.35;padding:5px 7px;letter-spacing:.02em}
+.lab .view-card .card-heading .heading-pair{flex:1 1 190px}.lab .view-card .card-heading p{display:none}
+.lab .canvas-shell{padding:10px 10px 27px;background:#edf2f3}
+.lab .workspace-toolbar{gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.lab .workspace-toolbar button{font-size:12px;padding:7px 9px;min-height:34px}
+.lab #machine-view{display:block;width:100%;height:auto;aspect-ratio:960/560;max-height:none}
+.lab .view-legend{font-size:11px;line-height:1.4;gap:9px;flex-wrap:wrap}
+.lab .training-spatial{border-width:1px 0 0}.lab .spatial-panel{display:block;padding:10px;background:#f4f7f7}
+.lab .spatial-monitors{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.lab .spatial-monitor{margin:0;min-width:0}.lab .spatial-monitor figcaption{font:11px/1.4 "Courier New",monospace;letter-spacing:.03em;margin-bottom:5px}
+.lab .spatial-map{display:block;width:100%;height:auto}.lab .spatial-panel>.training-info{margin-top:10px}
+.lab .spatial-copy{padding:12px}.lab .spatial-copy p,.lab .spatial-copy small{font-size:13px;line-height:1.5}
+.lab .machine-strip{grid-template-columns:repeat(4,minmax(0,1fr))}.lab .machine-strip>div{padding:9px}
+.lab .machine-strip span{font-size:10px}.lab .machine-strip strong{font-size:12px;overflow-wrap:anywhere}
+.lab .view-card>.op-message{font-size:13px;line-height:1.5;margin:0;padding:11px 13px;border:0;border-top:1px solid #ccd3d8}
+.lab .probe-reference{padding:12px 14px;background:#eef3f3;border-bottom:1px solid #ccd3d8}
+.lab .probe-reference h3{font-size:13px;font-weight:600;margin:0 0 9px}
+.lab .probe-reference dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0}
+.lab .probe-reference dt{font-size:12px;color:#465969}.lab .probe-reference dd{font:600 16px/1.4 "Segoe UI",Arial,sans-serif;margin:2px 0 0;font-variant-numeric:tabular-nums}
+.lab .probe-reference dd span{font-size:12px;font-weight:400}.lab .probe-reference p{font-size:12px;line-height:1.45;color:#465969;margin:9px 0 0}
+.lab .machine-access-body{padding:12px 14px}.lab .machine-access-head{gap:10px;flex-wrap:wrap}
+.lab .door-visual{height:46px}.lab .door-visual-status{font-size:11px;line-height:1.4}
+.lab .access-section{margin-top:12px;padding-top:12px}.lab .access-section>strong,.lab .offset-entry-label{font:600 11px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.04em}
+.lab .access-section>.button-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.lab .machine-access-body button{min-height:36px;font-size:12px;padding:8px}
+.lab .measurement-mode-toggle{padding:9px;align-items:center;margin:10px 0}
+.lab .measurement-mode-toggle b{font-size:13px}.lab .measurement-mode-toggle small{font-size:12px}
+.lab .step4-status{margin:0;padding:10px;border:0}.lab .step4-status b{font-size:13px}.lab .step4-status li{font-size:12px;line-height:1.5}
+.lab .manual-measure-box,.lab .guided-measure-box{padding:10px;margin:10px 0}
+.lab .manual-measure-box>strong,.lab .guided-measure-box>strong{font-size:11px;letter-spacing:.02em}
+.lab .teaching-note{margin:9px 0}.lab .teaching-note>summary{font-size:12px;min-height:36px;padding:8px 10px}
+.lab .teaching-note>p{padding:0 10px;font-size:13px}.lab .measurement-status{font-size:13px;line-height:1.45}
+.lab .measurement-readout{font:12px/1.5 "Courier New",monospace;padding:10px;overflow-wrap:anywhere}
+.lab .magazine-panel{margin-top:12px;padding-top:12px}.lab .magazine-panel .field-label{font-size:11px}.lab .magazine-pocket>span{font-size:11px}
+.lab .control-card,.lab.focused .control-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);background:#e5eaec;border:1px solid #97aab3;box-shadow:0 2px 0 #a1b2b9;border-radius:3px;gap:0;overflow:visible}
+.lab .control-card>.card-heading,.lab.focused .control-card>.card-heading{grid-column:1/-1;grid-row:1;background:#233e50;border:0;border-radius:2px 2px 0 0;color:#fff;min-height:52px;padding:11px 14px}
+.lab .control-card>.card-heading :is(h2,p,.section-index){color:#fff}.lab .control-card>.card-heading p{display:none}
+.lab .control-card .controller-id{color:#d6e2e7;border-color:#5e7786;background:transparent;font-size:10px;box-shadow:none}
+.lab .control-card>.screen-frame,.lab.focused .control-card>.screen-frame{grid-column:1;grid-row:2;min-height:0;margin:12px 0 12px 12px;align-self:start;border:6px solid #344d5a;border-radius:3px;box-shadow:inset 0 0 0 1px #8da5ae;background:#102c3d;min-width:0}
+.lab .control-card>.mode-panel,.lab.focused .control-card>.mode-panel{grid-column:2;grid-row:2;min-width:0;margin:0;padding:12px;background:transparent;border:0;box-shadow:none;border-radius:0}
+.lab .screen-top{font:11px/1.35 "Courier New",monospace;flex-wrap:wrap;padding:7px 8px;gap:5px}
+.lab .screen-tabs button{font:600 12px/1.4 "Courier New",monospace;min-height:38px;padding:6px 2px}
+.lab .control-card .screen-body{min-height:280px;padding:12px;font-size:13px}
+.lab .control-card .screen-label{font:11px/1.4 "Courier New",monospace;letter-spacing:.02em;color:#c0d2d8}
+.lab .control-card .dro{font:600 19px/1.4 "Courier New",monospace;letter-spacing:0;margin:9px 0 12px}.lab .control-card .dro.work{font-size:16px}
+.lab .control-card .screen-help,.lab .control-card .current-block p{font-size:12px;line-height:1.45;color:#c1d2d9}
+.lab .control-card .modal-row,.lab .control-card .current-block small{font-size:11px;line-height:1.4}.lab .control-card .current-block strong{font-size:13px}
+.lab .control-card .screen-body textarea,.lab .control-card .screen-body#screen-mdi textarea{height:190px;min-height:120px;max-height:400px;font:13px/1.55 "Courier New",monospace;margin:8px 0}
+.lab .control-card .screen-body input{font:13px/1.4 "Courier New",monospace;min-height:36px;padding:7px}
+.lab .control-card .offset-row{grid-template-columns:1fr;margin:8px 0 14px;gap:7px}.lab .control-card .offset-row label{display:grid;grid-template-columns:35px minmax(0,1fr);align-items:center;font-size:12px;gap:6px}.lab .control-card .offset-row input{margin:0}
+.lab .control-card .program-toolbar{flex-wrap:wrap;gap:6px}.lab .control-card .program-toolbar span{font-size:10px;width:100%}
+.lab .control-card .screen-button{font-size:12px!important;min-height:34px;line-height:1.4;padding:6px 8px}
+.lab .screen-body .teaching-note{border-color:#456276;background:#193b4d}.lab .screen-body .teaching-note>summary{background:#193b4d;color:#dce9ed;border-color:#456276}.lab .screen-body .teaching-note p{color:#c1d2d9;font-size:12px}
+.lab .control-card .diagnostics{max-height:270px}.lab .control-card .diagnostics li{font:12px/1.5 "Courier New",monospace}
+.lab .control-card .field-label{font:600 11px/1.4 "Segoe UI",Arial,sans-serif;letter-spacing:.03em;color:#465969}
+.lab .control-card .pilot-lamps{margin:0 0 12px;padding:7px;gap:9px;flex-wrap:wrap}.lab .control-card .pilot-lamp{font-size:10px;line-height:1.4}
+.lab .control-card .mode-buttons{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:6px}.lab .control-card .mode-buttons button{font:600 12px/1.3 "Segoe UI",Arial,sans-serif;min-height:38px;padding:7px 1px;letter-spacing:0}
+.lab .control-card .panel-controls,.lab .control-card .panel-cycle{margin-top:12px;padding-top:12px}
+.lab .control-card .panel-controls .button-grid{min-height:0;grid-template-columns:1fr;margin-top:6px}
+.lab .control-card .panel-controls #power-btn{min-height:36px;font:600 12px/1.4 "Segoe UI",Arial,sans-serif;border-bottom-width:2px;box-shadow:inset 0 1px #fff}
+.lab .control-card .op-options{display:grid;grid-template-columns:1fr;gap:6px;padding:4px 0;margin-top:6px}
+.lab .control-card .check-label{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.4;min-height:30px}
+.lab .control-card .check-label input{width:16px;height:16px;margin:0;flex:none}
+.lab .control-card .override-label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;font-size:12px;width:100%}
+.lab .control-card .override-label input{grid-column:1;grid-row:2;width:100%;max-width:none;min-width:0;margin:0}
+.lab .control-card .override-label strong{grid-column:2;grid-row:2;min-width:32px;font-size:12px;align-self:center}
+.lab .control-card .rapid-override{font-size:12px;width:100%}.lab .control-card .rapid-override>div{display:flex;gap:5px;margin-top:5px}
+.lab .control-card .rapid-override button{flex:1;min-height:32px;font-size:12px;padding:5px}
+.lab .control-card .panel-cycle>.op-buttons{display:none}
+.lab .control-card .jog-panel,.lab.focused .control-card .jog-panel{padding:12px 0 0;margin:12px 0 0;border:0;border-top:1px solid #bac7ce;background:transparent;box-shadow:none}
+.lab .control-card .jog-heading strong{font-size:13px}.lab .control-card .jog-heading span{display:none}
+.lab .control-card .jog-step{margin:8px 0}.lab .control-card .jog-step label{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:6px}
+.lab .control-card .jog-step select{font-size:12px;padding:6px;margin:0;min-height:34px;min-width:0}
+.lab .control-card .jog-buttons{gap:5px}.lab .control-card .jog-axis{gap:5px}.lab .control-card .jog-axis span{font-size:10px}
+.lab .control-card .jog-axis button{font:600 13px/1.4 "Segoe UI",Arial,sans-serif;min-height:36px;padding:6px 3px}
+.lab .control-card .training-keypad{border:0;border-top:1px solid #63808d;background:#dfe7e9}
+.lab .control-card .training-keypad>summary{font-size:12px;min-height:36px;padding:8px 10px;color:#263f50;background:#dfe7e9}
+.lab .control-card .mdi-keypad{padding:9px;margin:0;background:transparent;border:0;box-shadow:none}
+.lab .control-card .keypad-title{display:none}.lab .control-card .keypad-grid{gap:5px;margin:0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.lab .control-card .keypad-grid button{font:600 12px/1.4 "Segoe UI",Arial,sans-serif;min-height:32px;padding:5px 1px;border-radius:2px;letter-spacing:0}
+.lab .control-card .controller-actionbar{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:1.1fr 1.1fr 1fr .7fr;gap:7px;padding:12px;background:#d5dfe3;border-top:1px solid #9eafb9;position:sticky;bottom:0;z-index:8;box-shadow:0 -3px 8px #233e5010}
+.lab .control-card .controller-actionbar button{font:600 13px/1.35 "Segoe UI",Arial,sans-serif;letter-spacing:0;padding:8px 5px;min-height:44px;border-radius:2px;border:1px solid #9aaeb4;border-bottom:3px solid #7e969e;box-shadow:inset 0 1px #ffffff80}
+.lab .controller-actionbar #estop-btn,.lab .controller-actionbar #estop-btn.good{background:linear-gradient(#c44738,#a92f27);color:#fff;border:2px solid #c9a43f;border-bottom-width:4px;border-radius:20px;box-shadow:0 0 0 1px #a2863e;min-height:44px;text-shadow:none}
+.lab .controller-actionbar #cycle-btn{background:linear-gradient(#257c55,#176545);color:#fff;border-color:#1b6549}
+.lab .controller-actionbar #hold-btn{background:linear-gradient(#edd298,#d0aa59);color:#233e50;border-color:#b38f47}
+.lab .controller-actionbar #reset-btn{background:linear-gradient(#fff,#d4dfe2);color:#233e50}
+.lab .control-card button:disabled{opacity:.55}.lab .controller-actionbar #estop-btn{opacity:1}
+.lab .training-jump{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;background:#f8f8f4;padding:8px 0;border-bottom:1px solid #ccd3d8}
+.lab .training-jump a{font-size:13px;color:#07508b;padding:5px 9px;border:1px solid #ccd3d8;text-decoration:none;background:#fff;min-height:32px}
+.lab .training-jump button{display:none;font-size:12px;padding:6px 9px;margin-left:auto;background:#fff;color:#07508b;border:1px solid #ccd3d8}
+.lab :is(.view-card,.machine-access-card,.control-card){scroll-margin-top:60px}
+/* Focus changes hierarchy while preserving the normal control type sizes. */
+body.training-focus>.aems-header,body.training-focus>.aems-affiliation-bar,body.training-focus>.aems-site-footer{display:none}
+.lab.focused .lab-main{max-width:1808px!important;padding:12px 24px 24px}
+.lab.focused .lab-header{padding:10px 24px!important;gap:12px;min-height:52px}
+.lab.focused .lesson-nav,.lab.focused .lab-header-right,.lab.focused .aems-breadcrumb,.lab.focused .prototype-note,.lab.focused .lab-hero,.lab.focused .lab-footer,.lab.focused .teaching-note,.lab.focused .training-setup,.lab.focused .training-lessons,.lab.focused .training-reference{display:none}
+.lab.focused .lab-brand small{display:none}.lab.focused .lab-brand strong{font-size:16px}
+.lab.focused .header-actions{margin-left:auto}.lab.focused .training-jump{position:sticky;top:0;z-index:10;margin-bottom:12px}
+.lab.focused .training-jump button{display:block}.lab.focused .measurement-mode-toggle small{display:none}
+.lab.focused .machine-access-card>.card-heading p{display:none}.lab.focused .probe-reference p{display:none}
+.lab.focused .measurement-access>.training-info{margin-top:10px}
+@media(min-width:1051px){
+ .lab.focused .view-card{position:sticky;top:64px}
+ .lab.focused .lab-right{position:static}
+ .lab.focused .control-card{height:auto;min-height:0;grid-template-rows:auto auto auto}
+ .lab.focused .control-card>.screen-frame{align-self:start;overflow:visible}
+ .lab.focused .control-card>.mode-panel{overflow:visible}
+ .lab.focused .controller-actionbar{position:sticky;bottom:0}
+ .lab.focused .machine-access-card{max-height:none;overflow:visible}
+}
+@media(min-width:1500px){
+ .lab.focused .lab-columns{grid-template-columns:minmax(0,1.12fr) minmax(290px,.68fr) minmax(560px,1.15fr)}
+ .lab.focused .view-card{grid-column:1;grid-row:1}.lab.focused .machine-access-card{grid-column:2;grid-row:1}.lab.focused .lab-right{grid-column:3;grid-row:1}
+ .lab.focused .machine-access-body{padding:12px}.lab.focused .access-section>.button-grid{grid-template-columns:1fr}
+}
+@media(max-width:1050px){
+ .lab .lab-columns,.lab.focused .lab-columns{grid-template-columns:minmax(0,1fr)}
+ .lab .view-card,.lab.focused .view-card{grid-column:1;grid-row:1}.lab .machine-access-card,.lab.focused .machine-access-card{grid-column:1;grid-row:2}.lab .lab-right,.lab.focused .lab-right{grid-column:1;grid-row:3}
+ .lab .training-setup{grid-row:4}.lab .training-lessons{grid-row:5}.lab .control-card,.lab.focused .control-card{grid-template-columns:1fr 1fr}
+ .lab .control-card .screen-body{min-height:320px}.lab .machine-access-card>.machine-access-body{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .lab .machine-access-head,.lab .door-visual,.lab .magazine-panel{grid-column:1/-1}.lab .measurement-access{grid-column:1/-1}
+ .lab .lab-main,.lab.focused .lab-main{padding-left:20px;padding-right:20px}
+}
+@media(max-width:560px){
+ .lab .lab-main,.lab.focused .lab-main{padding-left:12px;padding-right:12px}.lab .lab-left,.lab .lab-center{grid-template-columns:1fr;padding:10px}
+ .lab .lab-columns,.lab.focused .lab-columns{gap:12px}.lab .card-heading{padding:11px 12px}
+ .lab .control-card,.lab.focused .control-card{grid-template-columns:minmax(0,1fr)}
+ .lab .control-card>.screen-frame,.lab.focused .control-card>.screen-frame{grid-column:1;grid-row:2;margin:10px}
+ .lab .control-card>.mode-panel,.lab.focused .control-card>.mode-panel{grid-column:1;grid-row:3;padding:10px}
+ .lab .control-card .controller-actionbar{grid-column:1;grid-row:4;gap:5px;padding:9px 7px;grid-template-columns:1.1fr 1.05fr .95fr .65fr}
+ .lab .control-card .controller-actionbar button{font-size:12px;min-height:44px;padding:6px 3px}
+ .lab .control-card .screen-body{min-height:260px}.lab .control-card .mode-buttons button,.lab .control-card .jog-axis button,.lab .control-card .keypad-grid button{min-height:44px}
+ .lab .machine-access-card>.machine-access-body{display:block}.lab .spatial-monitors{grid-template-columns:1fr}.lab .spatial-map{max-height:220px}
+ .lab .machine-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.lab .machine-strip>div{border-bottom:1px solid #3a5668}
+ .lab .training-jump{gap:5px}.lab .training-jump a{font-size:12px;padding:5px 6px}.lab.focused .training-jump button{width:100%;margin:0}
+}
+
+/* Short explanations live beside controls; values, alarms and results stay visible. */
+.lab .has-context-help{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.lab .context-label-row{display:flex;align-items:center;gap:7px}
+.lab .context-label-row>label{flex:1;min-width:0}
+.lab .measurement-access>.control-help-row{display:flex;align-items:center;gap:7px;margin:10px 0}
+.lab .measurement-access>.control-help-row>.measurement-mode-toggle{flex:1;margin:0}
+.lab .context-help{display:inline-flex;align-items:center;flex:none;font-family:"Segoe UI",Arial,sans-serif;letter-spacing:0;text-transform:none}
+.lab .help-trigger{display:inline-grid;place-items:center;width:26px;min-width:26px;height:26px;min-height:26px;padding:0;border:1px solid #7e939e;border-radius:50%;background:#fff;color:#284b60;font:600 13px/1 "Segoe UI",Arial,sans-serif;box-shadow:none;cursor:help}
+.lab .screen-frame .help-trigger{background:#24485c;color:#e4edf1;border-color:#91a9b4}
+.lab .help-trigger:hover,.lab .help-trigger[aria-expanded=true]{background:#dce9ee;color:#172c43}
+.lab .help-bubble{position:fixed;z-index:2000;width:min(330px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:13px 15px;border:1px solid #a3b5bd;border-radius:4px;background:#fff;color:#263f50;box-shadow:0 5px 18px #172c4326;font:13px/1.5 "Segoe UI",Arial,sans-serif;text-transform:none;letter-spacing:0;text-align:left;white-space:normal}
+.lab .help-bubble>strong{display:block;font-size:13px;margin-bottom:6px;color:#172c43}
+.lab .help-bubble .help-copy,.lab .help-bubble .screen-help,.lab .help-bubble .screen-reference-copy{display:block;color:#3e5665;font:13px/1.5 "Segoe UI",Arial,sans-serif;margin:0}
+.lab .help-bubble .help-copy+.help-copy,.lab .help-bubble .help-copy+.screen-help,.lab .help-bubble .screen-reference-copy>span+span{margin-top:8px}
+.lab .control-card .control-help-row{display:flex;align-items:center;gap:6px;min-width:0}
+.lab .control-card .control-help-row>label{flex:1;min-width:0}
+.lab .control-card .control-help-row>.context-help{align-self:flex-start;margin-top:3px}
+.lab .control-card .screen-body#screen-mdi textarea{height:150px}
+.lab .control-card .screen-body{min-height:260px}
+.lab .control-card .jog-step .control-help-row{align-items:center}
+.lab .control-card .rapid-override>span.has-context-help{display:flex}
+.lab .control-card .screen-body .screen-label.has-context-help{margin-bottom:7px}
+.lab .control-card .mdi-result{font:12px/1.5 "Courier New",monospace;padding:9px;margin-top:10px}
+.lab .control-card .current-block p{font-size:12px}
+@media(max-width:560px){.lab .help-trigger{width:34px;min-width:34px;height:34px;min-height:34px}}
+
+.lab .control-card .jog-step label,.lab .control-card .jog-axis span{color:#465969}

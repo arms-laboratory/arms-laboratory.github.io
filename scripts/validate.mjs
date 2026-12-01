@@ -81,6 +81,17 @@ if (
   )
 )
   errors.push("Student inquiry URL changed");
+if (
+  readFileSync(
+    new URL("../src/styles/unified.css", import.meta.url),
+    "utf8",
+  ).replaceAll("\r\n", "\n") !==
+  readFileSync(
+    new URL("../public/css/site-unified.css", import.meta.url),
+    "utf8",
+  ).replaceAll("\r\n", "\n")
+)
+  errors.push("The CNC shared stylesheet must match src/styles/unified.css");
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exitCode = 1;
